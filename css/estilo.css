@@ -128,3 +128,31 @@ input[type="radio"] { accent-color: var(--colorTema); }
 .tarjetaResumen { display: flex; flex-direction: column; }
 .tarjetaResumen small { color: var(--textoSecundario); text-transform: uppercase; letter-spacing: .5px; font-size: .75rem; }
 .tarjetaResumen strong { font-size: 1.6rem; color: var(--colorTemaOscuro); }
+
+/* Cursos y certificaciones internos (lecciones, bloqueo, examen) */
+.temario { position: sticky; top: 90px; }
+.listaTemario { padding-left: 1.2rem; margin-bottom: 0; }
+.listaTemario li { margin-bottom: .45rem; }
+.listaTemario a { color: var(--colorTema); text-decoration: none; font-weight: 600; }
+.leccion { scroll-margin-top: 90px; }
+.leccion ul { padding-left: 1.2rem; }
+.bloqueado { text-align: center; }
+.bloqueado > .bi-lock-fill { color: var(--colorTema); }
+.listaIncluye { list-style: none; padding: 0; }
+.listaIncluye li { padding: .3rem 0; }
+.listaIncluye i { color: var(--colorTema); margin-right: .4rem; }
+.opcionPago { border: 1px solid var(--bordeSuave); border-radius: 10px; padding: .7rem 1rem .7rem 2.4rem; margin-bottom: .5rem; }
+.opcionCorrecta { background: #dff3e4; border-radius: 8px; }
+.opcionIncorrecta { background: #fbe0e3; border-radius: 8px; }
+
+/* Certificado imprimible */
+.paginaCertificado { background: #ece8e1; padding: 2rem 1rem; }
+.botonesCertificado { display: flex; justify-content: center; gap: .5rem; margin-bottom: 1.5rem; }
+.certificado { max-width: 860px; margin: 0 auto; background: #fff; text-align: center; padding: 3rem 3.5rem; border: 10px double var(--colorTema); border-radius: 6px; box-shadow: var(--sombraFuerte); }
+.nombreCertificado { font-family: Georgia, "Times New Roman", serif; font-size: 2.6rem; border-bottom: 2px solid var(--bordeSuave); display: inline-block; padding: 0 2rem .3rem; margin-bottom: 1rem; }
+.pieCertificado { border-top: 1px solid var(--bordeSuave); padding-top: .8rem; }
+@media print {
+  .botonesCertificado { display: none; }
+  .paginaCertificado { background: #fff; padding: 0; }
+  .certificado { box-shadow: none; }
+}

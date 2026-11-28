@@ -18,9 +18,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if ($accion == "agregar" && $codigo != "") {
-        // Solo se agrega si el producto existe en la BD y no está repetido
-        if (obtenerProducto($conexion, $codigo) && !in_array($codigo, $_SESSION["carrito"])) {
+        $producto = obtenerProducto($conexion, $codigo);
+        // Solo se agrega si existe en la BD, no está repetido y el estudiante no lo compró antes
+        if (!$producto) {
+            guardarMensaje("El producto no existe.", "danger");
+        } elseif (tieneAcceso($conexion, $_SESSION["idEstudiante"] ?? 0, $codigo)) {
+            guardarMensaje("Ya compraste «" . $producto["nombre"] . "». Lo encuentras en Mi cuenta.", "info");
+        } elseif (in_array($codigo, $_SESSION["carrito"])) {
+            guardarMensaje("«" . $producto["nombre"] . "» ya está en tu carrito.", "info");
+        } else {
             $_SESSION["carrito"][] = $codigo;
+            guardarMensaje("«" . $producto["nombre"] . "» se agregó al carrito.");
         }
     } elseif ($accion == "quitar") {
         $_SESSION["carrito"] = array_values(array_diff($_SESSION["carrito"], [$codigo]));
@@ -67,7 +75,7 @@ require "encabezado.php";
               <?php if ($producto["descuento"]): ?>
                 <span class="precioAnterior"><?= formatoPrecio($producto["precio"]) ?></span>
                 <strong><?= formatoPrecio($producto["precioFinal"]) ?></strong>
-                <br><small class="estadoDescuento conDescuento">-20% por llevar el curso relacionado</small>
+                <br><small class="estadoDescuento conDescuento">-20% por el curso relacionado</small>
               <?php else: ?>
                 <strong><?= formatoPrecio($producto["precioFinal"]) ?></strong>
               <?php endif; ?>
@@ -94,7 +102,7 @@ require "encabezado.php";
       </form>
       <div class="d-flex gap-2">
         <a class="btn btnIrCurso" href="../html/cursos.html">Seguir comprando</a>
-        <a class="btn btnOficial" href="finalizarCompra.php"><i class="bi bi-bag-check"></i> Finalizar compra</a>
+        <a class="btn btnOficial" href="finalizarCompra.php"><i class="bi bi-credit-card"></i> Ir a pagar</a>
       </div>
     </div>
   </div>

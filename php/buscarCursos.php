@@ -72,7 +72,7 @@ require "encabezado.php";
             <input type="hidden" name="codigo" value="<?= e($curso["codigo"]) ?>">
             <button type="submit" class="btn btnCarrito"><i class="bi bi-cart-plus"></i> Añadir</button>
           </form>
-          <a class="btn btnIrCurso" href="../html/<?= e($curso["pagina"]) ?>#<?= e($curso["codigo"]) ?>"><i class="bi bi-eye"></i> Ver</a>
+          <a class="btn btnIrCurso" href="curso.php?codigo=<?= urlencode($curso["codigo"]) ?>"><i class="bi bi-eye"></i> Ver</a>
         </div>
       </div>
     </article>

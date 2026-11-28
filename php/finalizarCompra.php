@@ -3,31 +3,34 @@ session_start();
 require "conexion.php";
 require "funciones.php";
 
+// Para pagar hay que tener cuenta: así lo comprado queda guardado en "Mi cuenta"
+verificarEstudiante("finalizarCompra.php");
+$idEstudiante = $_SESSION["idEstudiante"];
+
+// Si en el carrito hay algo que ya compró antes, se quita
+foreach ($_SESSION["carrito"] ?? [] as $codigo) {
+    if (tieneAcceso($conexion, $idEstudiante, $codigo)) {
+        $_SESSION["carrito"] = array_values(array_diff($_SESSION["carrito"], [$codigo]));
+    }
+}
+
 $carrito = calcularCarrito($conexion);
 
-// Si el carrito está vacío no hay nada que comprar
-if (count($carrito["productos"]) == 0 && !isset($_SESSION["ultimoPedido"])) {
+if (count($carrito["productos"]) == 0) {
     header("Location: carrito.php");
     exit;
 }
 
 $errores = [];
-$nombre = "";
-$correo = "";
-$idPedido = 0;
 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && count($carrito["productos"]) > 0) {
-    $nombre = trim($_POST["nombreCliente"] ?? "");
-    $correo = trim($_POST["correoCliente"] ?? "");
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $metodo = $_POST["metodoPago"] ?? "";
 
     if (!validarCsrf()) {
         $errores[] = "La sesión expiró, intenta de nuevo.";
     }
-    if ($nombre == "" || strlen($nombre) > 100) {
-        $errores[] = "Escribe tu nombre completo.";
-    }
-    if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($correo) > 120) {
-        $errores[] = "El correo electrónico no es válido.";
+    if (!in_array($metodo, ["tarjeta", "yappy"])) {
+        $errores[] = "Elige un método de pago.";
     }
 
     if (count($errores) == 0) {
@@ -36,14 +39,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && count($carrito["productos"]) > 0) {
         try {
             // 1. Crear el pedido con el procedimiento almacenado
             $total = $carrito["total"];
-            $stmt = $conexion->prepare("CALL sp_crearPedido(?, ?, ?)");
-            $stmt->bind_param("ssd", $nombre, $correo, $total);
+            $stmt = $conexion->prepare("CALL sp_crearPedido(?, ?)");
+            $stmt->bind_param("id", $idEstudiante, $total);
             $stmt->execute();
-            $fila = $stmt->get_result()->fetch_assoc();
-            $idPedido = $fila["idPedido"];
+            $idPedido = $stmt->get_result()->fetch_assoc()["idPedido"];
             $stmt->close();
 
-            // 2. Guardar cada producto del carrito
+            // 2. Guardar cada producto: esto es lo que desbloquea el contenido
             $stmt = $conexion->prepare("INSERT INTO detallePedido (idPedido, tipo, codigo, nombreProducto, idArea, precio) VALUES (?, ?, ?, ?, ?, ?)");
             foreach ($carrito["productos"] as $producto) {
                 $stmt->bind_param("isssid", $idPedido, $producto["tipo"], $producto["codigo"], $producto["nombre"], $producto["idArea"], $producto["precioFinal"]);
@@ -53,67 +55,59 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && count($carrito["productos"]) > 0) {
 
             $conexion->commit();
             $_SESSION["carrito"] = [];
-            $_SESSION["ultimoPedido"] = ["id" => $idPedido, "nombre" => $nombre, "total" => $total];
-            header("Location: finalizarCompra.php");
+            guardarMensaje("¡Pago simulado aprobado! Pedido #" . $idPedido . " por " . formatoPrecio($total) . ". Tu contenido ya está desbloqueado.");
+            header("Location: misCursos.php");
             exit;
         } catch (mysqli_sql_exception $error) {
             $conexion->rollback();
-            $errores[] = "No se pudo registrar el pedido. Intenta más tarde.";
+            $errores[] = "No se pudo registrar el pago. Intenta más tarde.";
         }
     }
 }
 
-$tituloPagina = "Finalizar compra";
-$subtituloPagina = "Ingresa tus datos para registrar el pedido.";
+$tituloPagina = "Pago";
+$subtituloPagina = "Simulación de pago: no se cobra nada ni se piden datos de tarjeta.";
 $colorTema = "#c2571a";
 $colorTemaOscuro = "#7f3910";
 $paginaActual = "carrito";
 require "encabezado.php";
 ?>
 
-<?php if (count($carrito["productos"]) == 0 && isset($_SESSION["ultimoPedido"])): ?>
-  <?php $pedido = $_SESSION["ultimoPedido"]; unset($_SESSION["ultimoPedido"]); ?>
-  <div class="d-flex justify-content-center">
-    <div class="formularioSugerencias text-center">
-      <i class="bi bi-bag-check-fill text-success display-4"></i>
-      <h2 class="h4 mt-3">¡Compra registrada!</h2>
-      <p>Gracias, <?= e($pedido["nombre"]) ?>. Tu número de pedido es <strong>#<?= (int) $pedido["id"] ?></strong> por un total de <strong><?= formatoPrecio($pedido["total"]) ?></strong>.</p>
-      <a class="btn btnOficial" href="../html/index.html">Volver al inicio</a>
-    </div>
-  </div>
-<?php else: ?>
-  <div class="row g-4">
-    <div class="col-lg-7">
-      <form action="finalizarCompra.php" method="post" class="formularioSugerencias mw-100">
-        <h2 class="h5 mb-3">Datos del comprador</h2>
-        <?php if (count($errores) > 0): ?>
-          <div class="alert alert-danger"><?php foreach ($errores as $error): ?><div><?= e($error) ?></div><?php endforeach; ?></div>
-        <?php endif; ?>
-        <input type="hidden" name="token" value="<?= tokenCsrf() ?>">
-        <div class="mb-3">
-          <label for="nombreCliente" class="form-label">Nombre completo</label>
-          <input type="text" class="form-control" id="nombreCliente" name="nombreCliente" maxlength="100" value="<?= e($nombre) ?>" required>
-        </div>
-        <div class="mb-3">
-          <label for="correoCliente" class="form-label">Correo electrónico</label>
-          <input type="email" class="form-control" id="correoCliente" name="correoCliente" maxlength="120" value="<?= e($correo) ?>" required>
-        </div>
-        <p class="small textoSuave">Proyecto académico: no se realiza ningún cobro real.</p>
-        <button type="submit" class="btn btnOficial btn-lg"><i class="bi bi-bag-check"></i> Confirmar pedido</button>
-      </form>
-    </div>
-    <div class="col-lg-5">
-      <div class="tarjetaPes p-4">
-        <h2 class="h5">Resumen</h2>
-        <ul class="list-unstyled mb-0">
-          <?php foreach ($carrito["productos"] as $producto): ?>
-            <li class="d-flex justify-content-between border-bottom py-2"><span><?= e($producto["nombre"]) ?></span><strong><?= formatoPrecio($producto["precioFinal"]) ?></strong></li>
-          <?php endforeach; ?>
-          <li class="d-flex justify-content-between pt-2 fs-5"><span>Total</span><strong><?= formatoPrecio($carrito["total"]) ?></strong></li>
-        </ul>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <form action="finalizarCompra.php" method="post" class="formularioSugerencias mw-100">
+      <h2 class="h5 mb-3">Método de pago (simulado)</h2>
+      <?php if (count($errores) > 0): ?>
+        <div class="alert alert-danger"><?php foreach ($errores as $error): ?><div><?= e($error) ?></div><?php endforeach; ?></div>
+      <?php endif; ?>
+      <input type="hidden" name="token" value="<?= tokenCsrf() ?>">
+      <p>Comprador: <strong><?= e($_SESSION["nombreEstudiante"]) ?></strong></p>
+      <div class="form-check opcionPago">
+        <input class="form-check-input" type="radio" name="metodoPago" id="pagoTarjeta" value="tarjeta" required>
+        <label class="form-check-label" for="pagoTarjeta"><i class="bi bi-credit-card"></i> Tarjeta de crédito o débito</label>
       </div>
+      <div class="form-check opcionPago">
+        <input class="form-check-input" type="radio" name="metodoPago" id="pagoYappy" value="yappy">
+        <label class="form-check-label" for="pagoYappy"><i class="bi bi-phone"></i> Yappy</label>
+      </div>
+      <div class="alert alert-warning small mt-3"><i class="bi bi-info-circle"></i> Proyecto académico: el pago es una simulación. Al confirmar, el pedido se registra y el contenido se desbloquea al instante.</div>
+      <button type="submit" class="btn btnOficial btn-lg"><i class="bi bi-lock-fill"></i> Pagar <?= formatoPrecio($carrito["total"]) ?> (simulación)</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="tarjetaPes p-4">
+      <h2 class="h5">Resumen</h2>
+      <ul class="list-unstyled mb-0">
+        <?php foreach ($carrito["productos"] as $producto): ?>
+          <li class="d-flex justify-content-between gap-2 border-bottom py-2">
+            <span><?= e($producto["nombre"]) ?><?= $producto["descuento"] ? ' <small class="estadoDescuento conDescuento">-20%</small>' : "" ?></span>
+            <strong><?= formatoPrecio($producto["precioFinal"]) ?></strong>
+          </li>
+        <?php endforeach; ?>
+        <li class="d-flex justify-content-between pt-2 fs-5"><span>Total</span><strong><?= formatoPrecio($carrito["total"]) ?></strong></li>
+      </ul>
     </div>
   </div>
-<?php endif; ?>
+</div>
 
 <?php require "pie.php"; ?>

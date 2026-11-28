@@ -26,6 +26,7 @@
         <li class="nav-item"><a class="enlaceMenu" href="../html/contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
         <li class="nav-item"><a class="enlaceMenu <?= $paginaActual == "buscar" ? "paginaActual" : "" ?>" href="buscarCursos.php"><i class="bi bi-search"></i> Buscar</a></li>
         <li class="nav-item"><a class="enlaceMenu <?= $paginaActual == "carrito" ? "paginaActual" : "" ?>" href="carrito.php"><i class="bi bi-cart3"></i> Carrito <span class="badge text-bg-warning"><?= cantidadCarrito() ?></span></a></li>
+        <li class="nav-item"><a class="enlaceMenu <?= $paginaActual == "cuenta" ? "paginaActual" : "" ?>" href="misCursos.php"><i class="bi bi-person-circle"></i> <?= isset($_SESSION["idEstudiante"]) ? "Mi cuenta" : "Ingresar" ?></a></li>
         <?php if (isset($_SESSION["idUsuario"])): ?>
         <li class="nav-item"><a class="enlaceMenu <?= $paginaActual == "admin" ? "paginaActual" : "" ?>" href="panelAdmin.php"><i class="bi bi-speedometer2"></i> Panel</a></li>
         <?php endif; ?>
@@ -37,3 +38,4 @@
   <div class="d-flex align-items-center gap-3"><div><h1><?= e($tituloPagina) ?></h1><?php if (!empty($subtituloPagina)): ?><p><?= e($subtituloPagina) ?></p><?php endif; ?></div></div>
 </div></section>
 <main class="container-xl contenidoPrincipal">
+<?= mostrarMensaje() ?>

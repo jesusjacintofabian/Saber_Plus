@@ -9,6 +9,7 @@ $resumen = $conexion->query("SELECT
     (SELECT COUNT(*) FROM pedidos) AS pedidos,
     (SELECT IFNULL(SUM(total), 0) FROM pedidos) AS ventas,
     (SELECT COUNT(*) FROM contactos) AS sugerencias,
+    (SELECT COUNT(*) FROM estudiantes) AS estudiantes,
     (SELECT COUNT(*) FROM cursos) AS cursos")->fetch_assoc();
 
 // ---------- Reporte de ventas por área (procedimiento almacenado) ----------
@@ -20,10 +21,11 @@ $conexion->next_result(); // necesario después de un CALL
 // ---------- Pedidos (filtro por correo) ----------
 $buscarCorreo = trim($_GET["correo"] ?? "");
 $filtroCorreo = "%" . $buscarCorreo . "%";
-$stmt = $conexion->prepare("SELECT p.idPedido, p.nombreCliente, p.correoCliente, p.total, p.fecha, COUNT(d.idDetalle) AS productos
+$stmt = $conexion->prepare("SELECT p.idPedido, e.nombre AS nombreCliente, e.correo AS correoCliente, p.total, p.fecha, COUNT(d.idDetalle) AS productos
                             FROM pedidos p
+                            INNER JOIN estudiantes e ON e.idEstudiante = p.idEstudiante
                             LEFT JOIN detallePedido d ON d.idPedido = p.idPedido
-                            WHERE p.correoCliente LIKE ?
+                            WHERE e.correo LIKE ?
                             GROUP BY p.idPedido
                             ORDER BY p.fecha DESC");
 $stmt->bind_param("s", $filtroCorreo);
@@ -43,6 +45,12 @@ if ($verPedido > 0) {
     $detalle = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     $stmt->close();
 }
+
+// ---------- Estudiantes registrados ----------
+$estudiantes = $conexion->query("SELECT e.nombre, e.correo, e.fechaRegistro,
+        (SELECT COUNT(*) FROM detallePedido d INNER JOIN pedidos p ON p.idPedido = d.idPedido WHERE p.idEstudiante = e.idEstudiante) AS compras,
+        (SELECT COUNT(DISTINCT r.idCertificacion) FROM resultadosExamen r WHERE r.idEstudiante = e.idEstudiante AND r.aprobado = 1) AS aprobados
+    FROM estudiantes e ORDER BY e.fechaRegistro DESC")->fetch_all(MYSQLI_ASSOC);
 
 // ---------- Sugerencias (filtro por área) ----------
 $areas = $conexion->query("SELECT idArea, nombre FROM areas ORDER BY idArea")->fetch_all(MYSQLI_ASSOC);
@@ -73,7 +81,7 @@ require "encabezado.php";
 <div class="row g-3 mb-4">
   <div class="col-6 col-lg-3"><div class="tarjetaPes tarjetaResumen p-3"><small>Pedidos</small><strong><?= $resumen["pedidos"] ?></strong></div></div>
   <div class="col-6 col-lg-3"><div class="tarjetaPes tarjetaResumen p-3"><small>Total vendido</small><strong>$<?= number_format($resumen["ventas"], 2) ?></strong></div></div>
-  <div class="col-6 col-lg-3"><div class="tarjetaPes tarjetaResumen p-3"><small>Sugerencias</small><strong><?= $resumen["sugerencias"] ?></strong></div></div>
+  <div class="col-6 col-lg-3"><div class="tarjetaPes tarjetaResumen p-3"><small>Estudiantes</small><strong><?= $resumen["estudiantes"] ?></strong></div></div>
   <div class="col-6 col-lg-3"><div class="tarjetaPes tarjetaResumen p-3"><small>Cursos en la BD</small><strong><?= $resumen["cursos"] ?></strong></div></div>
 </div>
 
@@ -128,6 +136,21 @@ require "encabezado.php";
           </ul>
         </td></tr>
         <?php endif; ?>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Estudiantes -->
+<section class="tarjetaPes p-3 p-md-4 mb-4" id="estudiantes">
+  <h2 class="h5">Estudiantes registrados</h2>
+  <div class="table-responsive">
+    <table class="table table-sm tablaDatos">
+      <thead><tr><th>Nombre</th><th>Correo</th><th>Registro</th><th class="text-end">Productos comprados</th><th class="text-end">Exámenes aprobados</th></tr></thead>
+      <tbody>
+        <?php foreach ($estudiantes as $est): ?>
+        <tr><td><?= e($est["nombre"]) ?></td><td><?= e($est["correo"]) ?></td><td><?= e($est["fechaRegistro"]) ?></td><td class="text-end"><?= $est["compras"] ?></td><td class="text-end"><?= $est["aprobados"] ?></td></tr>
         <?php endforeach; ?>
       </tbody>
     </table>

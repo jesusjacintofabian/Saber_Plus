@@ -9,7 +9,7 @@ $niveles = ["Principiante", "Intermedio", "Avanzado"];
 
 $errores = [];
 $mensaje = "";
-$datos = ["idArea" => 0, "nombre" => "", "proveedor" => "", "nivel" => "", "descripcion" => "", "precio" => "", "precioAnterior" => "", "urlOficial" => ""];
+$datos = ["idArea" => 0, "nombre" => "", "proveedor" => "", "nivel" => "", "descripcion" => "", "precio" => "", "precioAnterior" => "", "urlOficial" => "", "tituloLeccion" => "", "contenidoLeccion" => ""];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     foreach ($datos as $campo => $valor) {
@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!validarCsrf()) {
         $errores[] = "La sesión expiró, intenta de nuevo.";
     }
-    if ($datos["idArea"] < 1 || $datos["idArea"] > 8) {
+    if (!in_array($datos["idArea"], array_column($areas, "idArea"))) {
         $errores[] = "Selecciona un área.";
     }
     if ($datos["nombre"] == "" || strlen($datos["nombre"]) > 120) {
@@ -44,6 +44,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($datos["urlOficial"] != "" && !filter_var($datos["urlOficial"], FILTER_VALIDATE_URL)) {
         $errores[] = "La URL oficial no es válida.";
     }
+    if (strlen($datos["tituloLeccion"]) > 150) {
+        $errores[] = "El título de la lección no puede pasar de 150 caracteres.";
+    }
+    if (($datos["tituloLeccion"] == "") != ($datos["contenidoLeccion"] == "")) {
+        $errores[] = "Para agregar la primera lección escribe el título y el contenido.";
+    }
 
     if (count($errores) == 0) {
         // El código se arma con el nombre en camelCase, igual que los id de las páginas
@@ -59,10 +65,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt->bind_param("sissssdds", $codigo, $datos["idArea"], $datos["nombre"], $datos["proveedor"], $datos["nivel"],
                           $datos["descripcion"], $precio, $precioAnterior, $datos["urlOficial"]);
         $stmt->execute();
+        $idCurso = $stmt->insert_id;
         $stmt->close();
 
+        // Primera lección (opcional)
+        if ($datos["tituloLeccion"] != "") {
+            $stmt = $conexion->prepare("INSERT INTO lecciones (idCurso, orden, titulo, contenido) VALUES (?, 1, ?, ?)");
+            $stmt->bind_param("iss", $idCurso, $datos["tituloLeccion"], $datos["contenidoLeccion"]);
+            $stmt->execute();
+            $stmt->close();
+        }
+
         $mensaje = "Curso «" . $datos["nombre"] . "» agregado. Ya aparece en la página Buscar.";
-        $datos = ["idArea" => 0, "nombre" => "", "proveedor" => "", "nivel" => "", "descripcion" => "", "precio" => "", "precioAnterior" => "", "urlOficial" => ""];
+        $datos = ["idArea" => 0, "nombre" => "", "proveedor" => "", "nivel" => "", "descripcion" => "", "precio" => "", "precioAnterior" => "", "urlOficial" => "", "tituloLeccion" => "", "contenidoLeccion" => ""];
     }
 }
 
@@ -123,6 +138,15 @@ require "encabezado.php";
       <div class="col-12">
         <label for="urlOficial" class="form-label">URL oficial (opcional)</label>
         <input type="url" class="form-control" id="urlOficial" name="urlOficial" maxlength="255" value="<?= e($datos["urlOficial"]) ?>">
+      </div>
+      <div class="col-12"><h2 class="h6 tituloAprenderas mb-0">Primera lección (opcional)</h2></div>
+      <div class="col-12">
+        <label for="tituloLeccion" class="form-label">Título de la lección</label>
+        <input type="text" class="form-control" id="tituloLeccion" name="tituloLeccion" maxlength="150" value="<?= e($datos["tituloLeccion"]) ?>">
+      </div>
+      <div class="col-12">
+        <label for="contenidoLeccion" class="form-label">Contenido (separa los párrafos con una línea en blanco; usa "- " para listas)</label>
+        <textarea class="form-control" id="contenidoLeccion" name="contenidoLeccion" rows="5"><?= e($datos["contenidoLeccion"]) ?></textarea>
       </div>
     </div>
     <button type="submit" class="btn btnOficial btn-lg mt-3">Guardar curso</button>

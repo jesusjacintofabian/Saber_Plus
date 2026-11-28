@@ -7,7 +7,7 @@ function e($texto)
     return htmlspecialchars((string) $texto, ENT_QUOTES, "UTF-8");
 }
 
-// Muestra el precio como $25 o Gratis
+// Muestra el precio como $25.00 o Gratis
 function formatoPrecio($precio)
 {
     if ($precio == 0) {
@@ -20,6 +20,37 @@ function formatoPrecio($precio)
 function cantidadCarrito()
 {
     return isset($_SESSION["carrito"]) ? count($_SESSION["carrito"]) : 0;
+}
+
+// Muestra el contenido de una lección o guía.
+// Los párrafos van separados por una línea en blanco y las líneas con "- " se muestran como lista.
+function mostrarTexto($texto)
+{
+    $html = "";
+    $parrafos = preg_split('/\R\R+/', trim($texto));
+    foreach ($parrafos as $parrafo) {
+        $lineas = preg_split('/\R/', $parrafo);
+        $enLista = false;
+        foreach ($lineas as $linea) {
+            if (str_starts_with($linea, "- ")) {
+                if (!$enLista) {
+                    $html .= "<ul>";
+                    $enLista = true;
+                }
+                $html .= "<li>" . e(substr($linea, 2)) . "</li>";
+            } else {
+                if ($enLista) {
+                    $html .= "</ul>";
+                    $enLista = false;
+                }
+                $html .= "<p>" . e($linea) . "</p>";
+            }
+        }
+        if ($enLista) {
+            $html .= "</ul>";
+        }
+    }
+    return $html;
 }
 
 // Busca un curso o una certificación por su código.
@@ -52,13 +83,29 @@ function obtenerProducto($conexion, $codigo)
     return $producto; // null si no existe
 }
 
+// ¿El estudiante ya compró este curso o certificación? (procedimiento almacenado)
+function tieneAcceso($conexion, $idEstudiante, $codigo)
+{
+    if (!$idEstudiante || !$codigo) {
+        return false;
+    }
+    $stmt = $conexion->prepare("CALL sp_tieneAcceso(?, ?)");
+    $stmt->bind_param("is", $idEstudiante, $codigo);
+    $stmt->execute();
+    $fila = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    return $fila["acceso"] == 1;
+}
+
 // Arma la lista del carrito con precios finales.
-// Regla del sitio: 20% de descuento en la certificación si el curso relacionado está en el carrito.
+// Regla del sitio: 20% de descuento en la certificación si el curso relacionado
+// está en el carrito o el estudiante ya lo compró antes.
 function calcularCarrito($conexion)
 {
     $productos = [];
     $total = 0;
     $codigos = isset($_SESSION["carrito"]) ? $_SESSION["carrito"] : [];
+    $idEstudiante = $_SESSION["idEstudiante"] ?? 0;
 
     foreach ($codigos as $codigo) {
         $producto = obtenerProducto($conexion, $codigo);
@@ -68,9 +115,12 @@ function calcularCarrito($conexion)
         $producto["descuento"] = false;
         $producto["precioFinal"] = $producto["precio"];
 
-        if ($producto["tipo"] == "certificacion" && in_array($producto["codigoRelacionado"], $codigos)) {
-            $producto["descuento"] = true;
-            $producto["precioFinal"] = round($producto["precio"] * 0.8, 2);
+        if ($producto["tipo"] == "certificacion" && $producto["codigoRelacionado"] != null) {
+            $relacionado = $producto["codigoRelacionado"];
+            if (in_array($relacionado, $codigos) || tieneAcceso($conexion, $idEstudiante, $relacionado)) {
+                $producto["descuento"] = true;
+                $producto["precioFinal"] = round($producto["precio"] * 0.8, 2);
+            }
         }
 
         $total += $producto["precioFinal"];
@@ -80,7 +130,7 @@ function calcularCarrito($conexion)
     return ["productos" => $productos, "total" => $total];
 }
 
-// Token para proteger los formularios del administrador (CSRF)
+// Token para proteger los formularios (CSRF)
 function tokenCsrf()
 {
     if (empty($_SESSION["token"])) {
@@ -101,4 +151,45 @@ function verificarAdmin()
         header("Location: login.php");
         exit;
     }
+}
+
+// Si no hay sesión de estudiante, va al login y luego regresa a la página donde estaba
+function verificarEstudiante($volver)
+{
+    if (!isset($_SESSION["idEstudiante"])) {
+        header("Location: loginEstudiante.php?volver=" . urlencode($volver));
+        exit;
+    }
+}
+
+// Solo se permite regresar a páginas PHP del propio sitio (evita redirecciones a otros sitios)
+function destinoSeguro($volver)
+{
+    if (preg_match('/^[A-Za-z]+\.php(\?[A-Za-z0-9=&]*)?$/', $volver)) {
+        return $volver;
+    }
+    return "misCursos.php";
+}
+
+// Mensaje que se muestra una sola vez (después de una redirección)
+function guardarMensaje($texto, $tipo = "success")
+{
+    $_SESSION["mensaje"] = ["texto" => $texto, "tipo" => $tipo];
+}
+
+function mostrarMensaje()
+{
+    if (isset($_SESSION["mensaje"])) {
+        $m = $_SESSION["mensaje"];
+        unset($_SESSION["mensaje"]);
+        return '<div class="alert alert-' . e($m["tipo"]) . '">' . e($m["texto"]) . '</div>';
+    }
+    return "";
+}
+
+// Color oscuro de cada área para el encabezado (el mismo que usan las páginas HTML)
+function colorOscuro($color)
+{
+    $colores = ["#1f4e8c" => "#14335c", "#6a3fa0" => "#452868", "#0f7a8a" => "#0a525d"];
+    return $colores[$color] ?? "#1c2733";
 }

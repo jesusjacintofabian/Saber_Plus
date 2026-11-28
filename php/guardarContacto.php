@@ -26,7 +26,7 @@ if ($nombre == "" || strlen($nombre) > 100) {
 if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($correo) > 120) {
     $errores[] = "El correo electrónico no es válido.";
 }
-if ($idArea < 1 || $idArea > 8) {
+if ($idArea < 1 || $idArea > 3) {
     $errores[] = "Selecciona un área tecnológica.";
 }
 if ($tipo != "curso" && $tipo != "certificacion") {
