@@ -165,12 +165,12 @@ INSERT INTO areas (idArea, codigo, nombre, pagina, color) VALUES
 (3, 'redes', 'Redes', 'cursosRedes.html', '#0f7a8a');
 
 INSERT INTO cursos (codigo, idArea, nombre, proveedor, nivel, descripcion, precio, precioAnterior, urlOficial) VALUES
-('cursoIntroductionToCybersecurity', 1, 'Introduction to Cybersecurity', 'Cisco Networking Academy', 'Principiante', 'Introduce conceptos de amenazas, protección de datos y seguridad en línea.', 0.00, NULL, 'https://www.netacad.com'),
-('cursoFoundationsOfCybersecurity', 1, 'Foundations of Cybersecurity', 'Google (en Coursera)', 'Principiante', 'Introduce el campo de la ciberseguridad y sus roles, riesgos y herramientas básicas.', 39.00, 49.00, 'https://www.coursera.org'),
-('cursoCs50xIntroductionToComputerScience', 2, 'CS50x: Introduction to Computer Science', 'Harvard University (CS50)', 'Principiante', 'Introduce ciencia de la computación: algoritmos, estructuras de datos y resolución de problemas.', 0.00, NULL, 'https://cs50.harvard.edu/x/'),
-('cursoPythonEssentials1', 2, 'Python Essentials 1', 'Python Institute', 'Principiante', 'Introduce la sintaxis básica de Python, variables, control de flujo y funciones.', 29.00, 39.00, 'https://pythoninstitute.org'),
-('cursoNetworkingBasics', 3, 'Networking Basics', 'Cisco Networking Academy', 'Principiante', 'Introduce dispositivos, protocolos y direccionamiento.', 25.00, 35.00, 'https://www.netacad.com'),
-('cursoNetworkingEssentials', 3, 'Networking Essentials', 'Cisco Networking Academy', 'Principiante', 'Aborda conceptos de conectividad, configuración básica y redes domésticas o pequeñas.', 35.00, 45.00, 'https://www.netacad.com');
+('cursoIntroductionToCybersecurity', 1, 'Fundamentos de Ciberseguridad', 'Saber Plus', 'Principiante', 'Saber Plus introduce al estudiante en amenazas digitales, protección de datos, seguridad en línea y hábitos esenciales para navegar de forma segura.', 0.00, NULL, NULL),
+('cursoFoundationsOfCybersecurity', 1, 'Bases del Analista de Ciberseguridad', 'Saber Plus', 'Principiante', 'Saber Plus presenta una visión clara del trabajo del analista de ciberseguridad, sus roles, riesgos comunes y herramientas fundamentales.', 39.00, 49.00, NULL),
+('cursoCs50xIntroductionToComputerScience', 2, 'Fundamentos de Programación y Ciencias de la Computación', 'Saber Plus', 'Principiante', 'Saber Plus guía al estudiante en algoritmos, estructuras básicas y resolución de problemas para construir una base sólida en programación.', 0.00, NULL, NULL),
+('cursoPythonEssentials1', 2, 'Python desde Cero', 'Saber Plus', 'Principiante', 'Saber Plus enseña la sintaxis esencial de Python, variables, estructuras de control y funciones con un enfoque práctico para principiantes.', 29.00, 39.00, NULL),
+('cursoNetworkingBasics', 3, 'Fundamentos de Redes', 'Saber Plus', 'Principiante', 'Saber Plus presenta los conceptos esenciales de redes, incluyendo dispositivos, protocolos, topologías y direccionamiento.', 25.00, 35.00, NULL),
+('cursoNetworkingEssentials', 3, 'Conectividad y Soporte de Redes', 'Saber Plus', 'Principiante', 'Saber Plus profundiza en conectividad, configuración básica y redes domésticas o de pequeña escala con enfoque práctico.', 35.00, 45.00, NULL);
 
 -- Lecciones de cada curso
 INSERT INTO lecciones (idCurso, orden, titulo, contenido) VALUES
@@ -500,103 +500,103 @@ DELIMITER //
 
 -- 1. Guarda un mensaje del formulario de contacto
 CREATE PROCEDURE sp_guardarContacto(
-  IN p_nombre VARCHAR(100),
-  IN p_correo VARCHAR(120),
-  IN p_idArea INT,
-  IN p_tipo VARCHAR(20),
-  IN p_nombreSugerencia VARCHAR(150),
-  IN p_motivo VARCHAR(255),
-  IN p_comentarios TEXT
+  IN parametroNombre VARCHAR(100),
+  IN parametroCorreo VARCHAR(120),
+  IN parametroIdArea INT,
+  IN parametroTipo VARCHAR(20),
+  IN parametroNombreSugerencia VARCHAR(150),
+  IN parametroMotivo VARCHAR(255),
+  IN parametroComentarios TEXT
 )
 BEGIN
   INSERT INTO contactos (nombre, correo, idArea, tipo, nombreSugerencia, motivo, comentarios)
-  VALUES (p_nombre, p_correo, p_idArea, p_tipo, p_nombreSugerencia, p_motivo, p_comentarios);
+  VALUES (parametroNombre, parametroCorreo, parametroIdArea, parametroTipo, parametroNombreSugerencia, parametroMotivo, parametroComentarios);
 END //
 
--- 2. Busca cursos por texto (nombre o proveedor) y por área (0 = todas)
+-- 2. Busca cursos por texto (nombre, proveedor o descripción) y por área (0 = todas)
 CREATE PROCEDURE sp_buscarCursos(
-  IN p_texto VARCHAR(100),
-  IN p_idArea INT
+  IN parametroTexto VARCHAR(100),
+  IN parametroIdArea INT
 )
 BEGIN
   SELECT c.codigo, c.nombre, c.proveedor, c.nivel, c.descripcion, c.precio, c.precioAnterior,
          a.nombre AS area, a.color
   FROM cursos c
   INNER JOIN areas a ON a.idArea = c.idArea
-  WHERE (c.nombre LIKE CONCAT('%', p_texto, '%') OR c.proveedor LIKE CONCAT('%', p_texto, '%'))
-    AND (p_idArea = 0 OR c.idArea = p_idArea)
+  WHERE (c.nombre LIKE CONCAT('%', parametroTexto, '%') OR c.proveedor LIKE CONCAT('%', parametroTexto, '%') OR c.descripcion LIKE CONCAT('%', parametroTexto, '%'))
+    AND (parametroIdArea = 0 OR c.idArea = parametroIdArea)
   ORDER BY a.idArea, c.nombre;
 END //
 
 -- 3. Registra un estudiante nuevo y devuelve su id
 CREATE PROCEDURE sp_registrarEstudiante(
-  IN p_nombre VARCHAR(100),
-  IN p_correo VARCHAR(120),
-  IN p_clave VARCHAR(255)
+  IN parametroNombre VARCHAR(100),
+  IN parametroCorreo VARCHAR(120),
+  IN parametroClave VARCHAR(255)
 )
 BEGIN
-  INSERT INTO estudiantes (nombre, correo, clave) VALUES (p_nombre, p_correo, p_clave);
+  INSERT INTO estudiantes (nombre, correo, clave) VALUES (parametroNombre, parametroCorreo, parametroClave);
   SELECT LAST_INSERT_ID() AS idEstudiante;
 END //
 
 -- 4. Crea un pedido (pago simulado) y devuelve su número
 CREATE PROCEDURE sp_crearPedido(
-  IN p_idEstudiante INT,
-  IN p_total DECIMAL(10,2)
+  IN parametroIdEstudiante INT,
+  IN parametroTotal DECIMAL(10,2)
 )
 BEGIN
-  INSERT INTO pedidos (idEstudiante, total) VALUES (p_idEstudiante, p_total);
+  INSERT INTO pedidos (idEstudiante, total) VALUES (parametroIdEstudiante, parametroTotal);
   SELECT LAST_INSERT_ID() AS idPedido;
 END //
 
 -- 5. Indica si el estudiante ya compró un curso o certificación (1 = sí, 0 = no)
 CREATE PROCEDURE sp_tieneAcceso(
-  IN p_idEstudiante INT,
-  IN p_codigo VARCHAR(80)
+  IN parametroIdEstudiante INT,
+  IN parametroCodigo VARCHAR(80)
 )
 BEGIN
   SELECT COUNT(*) > 0 AS acceso
   FROM detallePedido d
   INNER JOIN pedidos p ON p.idPedido = d.idPedido
-  WHERE p.idEstudiante = p_idEstudiante AND d.codigo = p_codigo;
+  WHERE p.idEstudiante = parametroIdEstudiante AND d.codigo = parametroCodigo;
 END //
 
 -- 6. Lista lo que compró un estudiante (para "Mi cuenta")
 CREATE PROCEDURE sp_misCompras(
-  IN p_idEstudiante INT
+  IN parametroIdEstudiante INT
 )
 BEGIN
   SELECT d.tipo, d.codigo, d.nombreProducto, d.precio, p.fecha, a.nombre AS area, a.color,
          (SELECT MAX(r.aprobado) FROM resultadosExamen r
             INNER JOIN certificaciones ce ON ce.idCertificacion = r.idCertificacion
-            WHERE r.idEstudiante = p_idEstudiante AND ce.codigo = d.codigo) AS aprobado
+            WHERE r.idEstudiante = parametroIdEstudiante AND ce.codigo = d.codigo) AS aprobado
   FROM detallePedido d
   INNER JOIN pedidos p ON p.idPedido = d.idPedido
   INNER JOIN areas a ON a.idArea = d.idArea
-  WHERE p.idEstudiante = p_idEstudiante
+  WHERE p.idEstudiante = parametroIdEstudiante
   ORDER BY d.tipo DESC, p.fecha DESC;
 END //
 
 -- 7. Guarda el resultado del examen. Aprueba con 70% o más y genera el código del certificado
 CREATE PROCEDURE sp_guardarResultado(
-  IN p_idEstudiante INT,
-  IN p_idCertificacion INT,
-  IN p_correctas INT,
-  IN p_total INT
+  IN parametroIdEstudiante INT,
+  IN parametroIdCertificacion INT,
+  IN parametroCorrectas INT,
+  IN parametroTotal INT
 )
 BEGIN
-  DECLARE v_aprobado TINYINT DEFAULT 0;
-  DECLARE v_codigo VARCHAR(20) DEFAULT NULL;
+  DECLARE valorAprobado TINYINT DEFAULT 0;
+  DECLARE valorCodigo VARCHAR(20) DEFAULT NULL;
 
-  IF p_total > 0 AND p_correctas * 100 / p_total >= 70 THEN
-    SET v_aprobado = 1;
-    SET v_codigo = CONCAT('SP-', UPPER(SUBSTRING(MD5(CONCAT(p_idEstudiante, '-', p_idCertificacion, '-', NOW(), RAND())), 1, 10)));
+  IF parametroTotal > 0 AND parametroCorrectas * 100 / parametroTotal >= 70 THEN
+    SET valorAprobado = 1;
+    SET valorCodigo = CONCAT('SP-', UPPER(SUBSTRING(MD5(CONCAT(parametroIdEstudiante, '-', parametroIdCertificacion, '-', NOW(), RAND())), 1, 10)));
   END IF;
 
   INSERT INTO resultadosExamen (idEstudiante, idCertificacion, correctas, totalPreguntas, aprobado, codigoCertificado)
-  VALUES (p_idEstudiante, p_idCertificacion, p_correctas, p_total, v_aprobado, v_codigo);
+  VALUES (parametroIdEstudiante, parametroIdCertificacion, parametroCorrectas, parametroTotal, valorAprobado, valorCodigo);
 
-  SELECT v_aprobado AS aprobado, v_codigo AS codigoCertificado;
+  SELECT valorAprobado AS aprobado, valorCodigo AS codigoCertificado;
 END //
 
 -- 8. Reporte de ventas por área para el administrador

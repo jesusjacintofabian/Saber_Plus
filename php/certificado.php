@@ -6,19 +6,14 @@ require "funciones.php";
 $codigo = $_GET["codigo"] ?? "";
 verificarEstudiante("certificado.php?codigo=" . $codigo);
 
-// Busca el primer examen aprobado del estudiante para esta certificación
-$stmt = $conexion->prepare("SELECT ce.codigo, ce.nombre, ce.proveedor, a.nombre AS area, a.color,
+$certificado = consultarFila($conexion, "SELECT ce.codigo, ce.nombre, ce.proveedor, a.nombre AS area, a.color,
                                    r.codigoCertificado, r.correctas, r.totalPreguntas, r.fecha, e.nombre AS estudiante
                             FROM resultadosExamen r
                             INNER JOIN certificaciones ce ON ce.idCertificacion = r.idCertificacion
                             INNER JOIN areas a ON a.idArea = ce.idArea
                             INNER JOIN estudiantes e ON e.idEstudiante = r.idEstudiante
                             WHERE r.idEstudiante = ? AND ce.codigo = ? AND r.aprobado = 1
-                            ORDER BY r.fecha ASC LIMIT 1");
-$stmt->bind_param("is", $_SESSION["idEstudiante"], $codigo);
-$stmt->execute();
-$certificado = $stmt->get_result()->fetch_assoc();
-$stmt->close();
+                            ORDER BY r.fecha ASC LIMIT 1", "is", $_SESSION["idEstudiante"], $codigo);
 
 if (!$certificado) {
     guardarMensaje("Primero debes aprobar el examen de práctica.", "warning");
@@ -41,10 +36,10 @@ $fechaTexto = date("j", $fecha) . " de " . $meses[date("n", $fecha) - 1] . " de 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/estilo.css">
 </head>
-<body class="paginaCertificado" style="--colorTema:<?= e($certificado["color"]) ?>">
+<body class="paginaCertificado" style="--colorTema:<?= escaparTexto($certificado["color"]) ?>">
   <div class="botonesCertificado">
     <a class="btn btn-outline-secondary" href="certificacion.php?codigo=<?= urlencode($certificado["codigo"]) ?>"><i class="bi bi-arrow-left"></i> Volver</a>
-    <button type="button" class="btn btnOficial" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir / Guardar PDF</button>
+    <button type="button" class="btnOficial" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir / Guardar PDF</button>
   </div>
 
   <main class="certificado">
@@ -54,15 +49,16 @@ $fechaTexto = date("j", $fecha) . " de " . $meses[date("n", $fecha) - 1] . " de 
     </div>
     <p class="text-uppercase textoSuave mb-1">Certificado de aprobación</p>
     <p class="mb-2">Se otorga a</p>
-    <h1 class="nombreCertificado"><?= e($certificado["estudiante"]) ?></h1>
+    <h1 class="nombreCertificado"><?= escaparTexto($certificado["estudiante"]) ?></h1>
     <p class="mb-1">por aprobar el examen de práctica de</p>
-    <h2 class="h3 fw-bold" style="color:var(--colorTema)"><?= e($certificado["nombre"]) ?></h2>
-    <p class="textoSuave">Área de <?= e($certificado["area"]) ?> · Resultado: <?= $certificado["correctas"] ?>/<?= $certificado["totalPreguntas"] ?></p>
+    <h2 class="h3 fw-bold" style="color:var(--colorTema)"><?= escaparTexto($certificado["nombre"]) ?></h2>
+    <p class="textoSuave">Área de <?= escaparTexto($certificado["area"]) ?> · Resultado: <?= $certificado["correctas"] ?>/<?= $certificado["totalPreguntas"] ?></p>
     <div class="d-flex justify-content-between align-items-end mt-5 pieCertificado">
-      <div class="text-start"><small class="textoSuave">Fecha</small><br><?= e($fechaTexto) ?></div>
-      <div class="text-end"><small class="textoSuave">Código de verificación</small><br><strong><?= e($certificado["codigoCertificado"]) ?></strong></div>
+      <div class="text-start"><small class="textoSuave">Fecha</small><br><?= escaparTexto($fechaTexto) ?></div>
+      <div class="text-end"><small class="textoSuave">Código de verificación</small><br><strong><?= escaparTexto($certificado["codigoCertificado"]) ?></strong>
+</div>
     </div>
-    <p class="small textoSuave mt-4 mb-0">Certificado simulado de Saber Plus (proyecto académico UTP – FISC). No reemplaza la certificación oficial de <?= e($certificado["proveedor"]) ?>.</p>
+    <p class="small textoSuave mt-4 mb-0">Certificado simulado de Saber Plus (proyecto académico UTP – FISC). No reemplaza la certificación oficial de <?= escaparTexto($certificado["proveedor"]) ?>.</p>
   </main>
 </body>
 </html>

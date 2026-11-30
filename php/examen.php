@@ -7,62 +7,48 @@ $codigo = $_GET["codigo"] ?? "";
 verificarEstudiante("examen.php?codigo=" . $codigo);
 $idEstudiante = $_SESSION["idEstudiante"];
 
-$stmt = $conexion->prepare("SELECT ce.idCertificacion, ce.codigo, ce.nombre, a.color
+$certificacion = consultarFila($conexion, "SELECT ce.idCertificacion, ce.codigo, ce.nombre, a.color
                             FROM certificaciones ce INNER JOIN areas a ON a.idArea = ce.idArea
-                            WHERE ce.codigo = ?");
-$stmt->bind_param("s", $codigo);
-$stmt->execute();
-$cert = $stmt->get_result()->fetch_assoc();
-$stmt->close();
+                            WHERE ce.codigo = ?", "s", $codigo);
 
-// Solo puede hacer el examen quien compró la certificación
-if (!$cert || !tieneAcceso($conexion, $idEstudiante, $cert["codigo"])) {
+if (!$certificacion || !tieneAcceso($conexion, $idEstudiante, $certificacion["codigo"])) {
     guardarMensaje("Debes comprar la certificación para hacer el examen.", "warning");
     header("Location: certificacion.php?codigo=" . urlencode($codigo));
     exit;
 }
 
-$stmt = $conexion->prepare("SELECT idPregunta, pregunta, opcionA, opcionB, opcionC, opcionD, respuestaCorrecta
-                            FROM preguntas WHERE idCertificacion = ? ORDER BY idPregunta");
-$stmt->bind_param("i", $cert["idCertificacion"]);
-$stmt->execute();
-$preguntas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-$stmt->close();
+$preguntas = consultarFilas($conexion, "SELECT idPregunta, pregunta, opcionA, opcionB, opcionC, opcionD, respuestaCorrecta
+                            FROM preguntas WHERE idCertificacion = ? ORDER BY idPregunta", "i", $certificacion["idCertificacion"]);
 
 $resultado = null;
 $respuestas = [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && validarCsrf()) {
-    // La calificación se hace en el servidor; las respuestas correctas nunca se envían al navegador antes
+
     $correctas = 0;
-    foreach ($preguntas as $p) {
-        $respuesta = $_POST["p" . $p["idPregunta"]] ?? "";
-        $respuestas[$p["idPregunta"]] = in_array($respuesta, ["A", "B", "C", "D"]) ? $respuesta : "";
-        if ($respuestas[$p["idPregunta"]] == $p["respuestaCorrecta"]) {
+    foreach ($preguntas as $pregunta) {
+        $respuesta = $_POST["p" . $pregunta["idPregunta"]] ?? "";
+        $respuestas[$pregunta["idPregunta"]] = in_array($respuesta, ["A", "B", "C", "D"]) ? $respuesta : "";
+        if ($respuestas[$pregunta["idPregunta"]] == $pregunta["respuestaCorrecta"]) {
             $correctas++;
         }
     }
     $total = count($preguntas);
 
-    // Se guarda con el procedimiento almacenado, que decide si aprobó y genera el código
-    $stmt = $conexion->prepare("CALL sp_guardarResultado(?, ?, ?, ?)");
-    $stmt->bind_param("iiii", $idEstudiante, $cert["idCertificacion"], $correctas, $total);
-    $stmt->execute();
-    $resultado = $stmt->get_result()->fetch_assoc();
-    $stmt->close();
+    $resultado = consultarFila($conexion, "CALL sp_guardarResultado(?, ?, ?, ?)", "iiii", $idEstudiante, $certificacion["idCertificacion"], $correctas, $total);
     $resultado["correctas"] = $correctas;
     $resultado["total"] = $total;
 }
 
-$tituloPagina = "Examen: " . $cert["nombre"];
+$tituloPagina = "Examen: " . $certificacion["nombre"];
 $subtituloPagina = "Examen de práctica. Necesitas 70 % o más para aprobar.";
-$colorTema = $cert["color"];
-$colorTemaOscuro = colorOscuro($cert["color"]);
+$colorTema = $certificacion["color"];
+$colorTemaOscuro = colorOscuro($certificacion["color"]);
 $paginaActual = "";
 require "encabezado.php";
 ?>
 
-<a class="enlaceVolver" href="certificacion.php?codigo=<?= urlencode($cert["codigo"]) ?>"><i class="bi bi-arrow-left"></i> Volver a la guía</a>
+<a class="enlaceVolver" href="certificacion.php?codigo=<?= urlencode($certificacion["codigo"]) ?>"><i class="bi bi-arrow-left"></i> Volver a la guía</a>
 
 <?php if ($resultado): ?>
   <div class="alert <?= $resultado["aprobado"] ? "alert-success" : "alert-danger" ?> d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -71,33 +57,33 @@ require "encabezado.php";
       Respondiste bien <?= $resultado["correctas"] ?> de <?= $resultado["total"] ?> preguntas.
     </div>
     <?php if ($resultado["aprobado"]): ?>
-      <a class="btn btn-success" href="certificado.php?codigo=<?= urlencode($cert["codigo"]) ?>"><i class="bi bi-award-fill"></i> Ver certificado</a>
+      <a class="btn btn-success" href="certificado.php?codigo=<?= urlencode($certificacion["codigo"]) ?>"><i class="bi bi-award-fill"></i> Ver certificado</a>
     <?php else: ?>
-      <a class="btn btn-outline-danger" href="examen.php?codigo=<?= urlencode($cert["codigo"]) ?>">Intentar de nuevo</a>
+      <a class="btn btn-outline-danger" href="examen.php?codigo=<?= urlencode($certificacion["codigo"]) ?>">Intentar de nuevo</a>
     <?php endif; ?>
   </div>
 <?php endif; ?>
 
-<form action="examen.php?codigo=<?= urlencode($cert["codigo"]) ?>" method="post">
+<form action="examen.php?codigo=<?= urlencode($certificacion["codigo"]) ?>" method="post">
   <input type="hidden" name="token" value="<?= tokenCsrf() ?>">
-  <?php foreach ($preguntas as $n => $p): ?>
-    <fieldset class="tarjetaPes p-4 mb-3">
-      <legend class="h6 fw-bold"><?= $n + 1 ?>. <?= e($p["pregunta"]) ?></legend>
+  <?php foreach ($preguntas as $numero => $pregunta): ?>
+    <fieldset class="panelSeparado">
+      <legend class="h6 fw-bold"><?= $numero + 1 ?>. <?= escaparTexto($pregunta["pregunta"]) ?></legend>
       <?php foreach (["A", "B", "C", "D"] as $letra): ?>
         <?php
           $clase = "";
           if ($resultado) {
-              if ($letra == $p["respuestaCorrecta"]) {
+              if ($letra == $pregunta["respuestaCorrecta"]) {
                   $clase = "opcionCorrecta";
-              } elseif (($respuestas[$p["idPregunta"]] ?? "") == $letra) {
+              } elseif (($respuestas[$pregunta["idPregunta"]] ?? "") == $letra) {
                   $clase = "opcionIncorrecta";
               }
           }
         ?>
         <div class="form-check <?= $clase ?>">
-          <input class="form-check-input" type="radio" name="p<?= $p["idPregunta"] ?>" id="p<?= $p["idPregunta"] . $letra ?>" value="<?= $letra ?>"
-            <?= ($respuestas[$p["idPregunta"]] ?? "") == $letra ? "checked" : "" ?> <?= $resultado ? "disabled" : "required" ?>>
-          <label class="form-check-label" for="p<?= $p["idPregunta"] . $letra ?>"><?= $letra ?>) <?= e($p["opcion" . $letra]) ?></label>
+          <input class="form-check-input" type="radio" name="p<?= $pregunta["idPregunta"] ?>" id="p<?= $pregunta["idPregunta"] . $letra ?>" value="<?= $letra ?>"
+            <?= ($respuestas[$pregunta["idPregunta"]] ?? "") == $letra ? "checked" : "" ?> <?= $resultado ? "disabled" : "required" ?>>
+          <label class="form-check-label" for="p<?= $pregunta["idPregunta"] . $letra ?>"><?= $letra ?>) <?= escaparTexto($pregunta["opcion" . $letra]) ?></label>
         </div>
       <?php endforeach; ?>
     </fieldset>

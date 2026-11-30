@@ -49,12 +49,12 @@ Cada área tiene su página: cursosCiberseguridad.html, cursosProgramacion.html 
 
 | Para qué | Usuario | Contraseña | Dónde se configura |
 | --- | --- | --- | --- |
-| Conexión de PHP a MySQL | `root` | `123` | `php/conexion.php` (`$claveBD`) |
+| Conexión de PHP a MySQL | `root` | (vacía) | `php/conexion.php` (`$claveBD`) |
 | Panel de administrador del sitio | `admin` | `Admin123*` | Tabla `usuarios` (guardada con `password_hash`) |
 | Estudiante de prueba | `estudiante@saberplus.com` | `Estudiante123*` | Tabla `estudiantes` (también puedes crear una cuenta en **Ingresar**) |
 
-- La contraseña de MySQL de este proyecto es `123`. Si tu XAMPP usa otra (por defecto XAMPP no tiene contraseña), cambia `$claveBD` en `php/conexion.php`; por ejemplo `$claveBD = "";`.
-- Al panel de administrador se entra con el enlace **Administrador** del pie de página (`php/login.php`).
+- La contraseña de MySQL de este proyecto está vacía por defecto. Si tu XAMPP usa otra (por defecto XAMPP no tiene contraseña), cambia `$claveBD` en `php/conexion.php`; por ejemplo `$claveBD = "";`.
+- Al panel de administrador se entra con el enlace **Administrador** del pie de página (`php/admin.php?vista=ingresar`).
 - Se necesita conexión a internet para cargar Bootstrap y Bootstrap Icons.
 
 **Tecnologías**
@@ -85,15 +85,15 @@ Archivos PHP:
 - `php/funciones.php`: funciones comunes (escapar HTML, carrito, acceso a lo comprado, token CSRF, sesiones).
 - `php/encabezado.php` y `php/pie.php`: encabezado y pie de las páginas PHP.
 - `php/guardarContacto.php`: guarda el formulario de contacto.
-- `php/carrito.php` y `php/finalizarCompra.php`: carrito y pago simulado.
-- `php/registroEstudiante.php`, `php/loginEstudiante.php`, `php/salirEstudiante.php`: cuentas de estudiante.
-- `php/misCursos.php`: Mi cuenta (cursos y certificaciones compradas).
+- `php/carrito.php` y `php/carrito.php?vista=pagar`: carrito y pago simulado.
+- `php/cuenta.php?vista=registro`, `php/cuenta.php?vista=ingresar`, `php/cuenta.php?vista=salir`: cuentas de estudiante.
+- `php/cuenta.php`: Mi cuenta (cursos y certificaciones compradas).
 - `php/curso.php`: página interna del curso (lecciones bloqueadas hasta pagar).
 - `php/certificacion.php`, `php/examen.php`, `php/certificado.php`: guía, examen de práctica y certificado.
 - `php/buscarCursos.php`: consulta de cursos por nombre, proveedor y área.
-- `php/login.php`, `php/cerrarSesion.php`: sesión del administrador.
-- `php/panelAdmin.php`: resumen, reporte de ventas, pedidos, estudiantes y sugerencias con filtros.
-- `php/agregarCurso.php`: el administrador ingresa cursos nuevos con su primera lección.
+- `php/admin.php?vista=ingresar`, `php/admin.php?vista=salir`: sesión del administrador.
+- `php/admin.php`: resumen, reporte de ventas, pedidos, estudiantes y sugerencias con filtros.
+- `php/admin.php?vista=agregar`: el administrador ingresa cursos nuevos con su primera lección.
 
 Tablas (12): `areas`, `cursos`, `lecciones`, `certificaciones`, `guias`, `preguntas`, `estudiantes`, `usuarios`, `contactos`, `pedidos`, `detallePedido`, `resultadosExamen`.
 
@@ -125,3 +125,9 @@ Seguridad aplicada:
 **Institución**
 
 Universidad Tecnológica de Panamá (UTP) – Facultad de Ingeniería de Sistemas Computacionales (FISC).
+
+
+**Versión simplificada:** `cuenta.php` agrupa cuenta, ingreso, registro y salida; `admin.php` agrupa panel, ingreso, alta de cursos y salida; `carrito.php` agrupa carrito y pago. Los procedimientos SQL originales se conservan. No reimportes el SQL si ya tienes datos: contiene DROP DATABASE.
+
+
+Actualización visual: se añadieron imágenes del archivo img.zip, un carrusel interactivo en inicio y una narrativa comercial donde los cursos se presentan como oferta propia de Saber Plus.

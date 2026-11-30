@@ -5,42 +5,31 @@ require "funciones.php";
 
 $codigo = $_GET["codigo"] ?? "";
 
-// Datos del curso
-$stmt = $conexion->prepare("SELECT c.idCurso, c.codigo, c.nombre, c.proveedor, c.nivel, c.descripcion, c.precio, c.precioAnterior,
+$curso = consultarFila($conexion, "SELECT c.idCurso, c.codigo, c.nombre, c.proveedor, c.nivel, c.descripcion, c.precio, c.precioAnterior,
                                    c.urlOficial, a.nombre AS area, a.pagina, a.color
                             FROM cursos c INNER JOIN areas a ON a.idArea = c.idArea
-                            WHERE c.codigo = ?");
-$stmt->bind_param("s", $codigo);
-$stmt->execute();
-$curso = $stmt->get_result()->fetch_assoc();
-$stmt->close();
+                            WHERE c.codigo = ?", "s", $codigo);
 
 if (!$curso) {
     http_response_code(404);
-    die("El curso no existe. <a href='../html/cursos.html'>Volver a cursos</a>");
+    die("El curso no existe. <a href='../html/cursos.php'>Volver a cursos</a>");
 }
 
-// Lecciones del curso
-$stmt = $conexion->prepare("SELECT orden, titulo, contenido FROM lecciones WHERE idCurso = ? ORDER BY orden");
-$stmt->bind_param("i", $curso["idCurso"]);
-$stmt->execute();
-$lecciones = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-$stmt->close();
+$lecciones = consultarFilas($conexion, "SELECT orden, titulo, contenido FROM lecciones WHERE idCurso = ? ORDER BY orden", "i", $curso["idCurso"]);
 
-// ¿Ya lo compró? Solo así se ve el contenido completo
 $idEstudiante = $_SESSION["idEstudiante"] ?? 0;
 $acceso = tieneAcceso($conexion, $idEstudiante, $curso["codigo"]);
 $enCarrito = in_array($curso["codigo"], $_SESSION["carrito"] ?? []);
 
 $tituloPagina = $curso["nombre"];
-$subtituloPagina = $curso["proveedor"] . " · " . $curso["nivel"] . " · " . $curso["area"];
+$subtituloPagina = $curso["nivel"] . " · " . $curso["area"] . " · " . $curso["proveedor"];
 $colorTema = $curso["color"];
 $colorTemaOscuro = colorOscuro($curso["color"]);
 $paginaActual = "";
 require "encabezado.php";
 ?>
 
-<a class="enlaceVolver" href="../html/<?= e($curso["pagina"]) ?>"><i class="bi bi-arrow-left"></i> Volver a <?= e($curso["area"]) ?></a>
+<a class="enlaceVolver" href="../html/<?= escaparTexto($curso["pagina"]) ?>"><i class="bi bi-arrow-left"></i> Volver a <?= escaparTexto($curso["area"]) ?></a>
 
 <div class="row g-4">
   <!-- Temario -->
@@ -48,12 +37,12 @@ require "encabezado.php";
     <div class="tarjetaPes p-4 temario">
       <h2 class="h6 tituloAprenderas mt-0">Temario</h2>
       <ol class="listaTemario">
-        <?php foreach ($lecciones as $l): ?>
+        <?php foreach ($lecciones as $leccion): ?>
           <li>
             <?php if ($acceso): ?>
-              <a href="#leccion<?= $l["orden"] ?>"><?= e($l["titulo"]) ?></a>
+              <a href="#leccion<?= $leccion["orden"] ?>"><?= escaparTexto($leccion["titulo"]) ?></a>
             <?php else: ?>
-              <span class="textoSuave"><i class="bi bi-lock-fill"></i> <?= e($l["titulo"]) ?></span>
+              <span class="textoSuave"><i class="bi bi-lock-fill"></i> <?= escaparTexto($leccion["titulo"]) ?></span>
             <?php endif; ?>
           </li>
         <?php endforeach; ?>
@@ -68,24 +57,26 @@ require "encabezado.php";
   <!-- Contenido -->
   <div class="col-lg-8">
     <?php if ($acceso): ?>
-      <?php foreach ($lecciones as $l): ?>
-        <article class="tarjetaPes p-4 mb-3 leccion" id="leccion<?= $l["orden"] ?>">
-          <small class="textoSuave">Lección <?= $l["orden"] ?></small>
-          <h2 class="h4"><?= e($l["titulo"]) ?></h2>
-          <?= mostrarTexto($l["contenido"]) ?>
+      <?php foreach ($lecciones as $leccion): ?>
+        <article class="panelLeccion" id="leccion<?= $leccion["orden"] ?>">
+          <small class="textoSuave">Lección <?= $leccion["orden"] ?></small>
+          <h2 class="h4"><?= escaparTexto($leccion["titulo"]) ?></h2>
+          <?= mostrarTexto($leccion["contenido"]) ?>
         </article>
       <?php endforeach; ?>
-      <div class="tarjetaPes p-4">
-        <p class="mb-2">Este contenido es un resumen de estudio preparado por Saber Plus. Para el curso completo y su certificado oficial visita la página del proveedor.</p>
+      <div class="panel">
         <?php if ($curso["urlOficial"]): ?>
-          <a class="btn btnIrCurso" href="<?= e($curso["urlOficial"]) ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Página oficial</a>
+          <p class="mb-2">Este contenido es un resumen de estudio preparado por Saber Plus. Si quieres consultar una referencia externa adicional, puedes abrir la página oficial relacionada.</p>
+          <a class="btnIrCurso" href="<?= escaparTexto($curso["urlOficial"]) ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Página de referencia</a>
+        <?php else: ?>
+          <p class="mb-0">Repasa las lecciones de este curso cuando lo necesites desde tu cuenta de Saber Plus.</p>
         <?php endif; ?>
       </div>
     <?php else: ?>
-      <div class="tarjetaPes p-4 bloqueado">
+      <div class="panelBloqueado">
         <i class="bi bi-lock-fill display-5"></i>
         <h2 class="h4 mt-2">Contenido bloqueado</h2>
-        <p><?= e($curso["descripcion"]) ?></p>
+        <p><?= escaparTexto($curso["descripcion"]) ?></p>
         <p class="textoSuave">Compra el curso para desbloquear sus <?= count($lecciones) ?> lecciones completas. El pago es una simulación: no se cobra nada.</p>
         <div class="bloquePrecio justify-content-center mb-3">
           <span class="precioActual <?= $curso["precio"] == 0 ? "precioGratis" : "" ?>"><?= formatoPrecio($curso["precio"]) ?></span>
@@ -96,12 +87,12 @@ require "encabezado.php";
         <?php else: ?>
           <form action="carrito.php" method="post">
             <input type="hidden" name="accion" value="agregar">
-            <input type="hidden" name="codigo" value="<?= e($curso["codigo"]) ?>">
+            <input type="hidden" name="codigo" value="<?= escaparTexto($curso["codigo"]) ?>">
             <button type="submit" class="btn btnCarrito btn-lg"><i class="bi bi-cart-plus"></i> Añadir al carrito</button>
           </form>
         <?php endif; ?>
         <?php if (!$idEstudiante): ?>
-          <p class="small mt-3 mb-0">¿Ya lo compraste? <a href="loginEstudiante.php?volver=<?= urlencode("curso.php?codigo=" . $curso["codigo"]) ?>">Inicia sesión</a></p>
+          <p class="small mt-3 mb-0">¿Ya lo compraste? <a href="cuenta.php?vista=ingresar&volver=<?= urlencode("curso.php?codigo=" . $curso["codigo"]) ?>">Inicia sesión</a></p>
         <?php endif; ?>
       </div>
     <?php endif; ?>

@@ -1,38 +1,226 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saber Plus | Saber Plus</title>
-  <link rel="icon" type="image/svg+xml" href="../images/logoSaberPlus.svg">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../css/estilo.css">
-</head>
-<body style="--colorTema:#4a3426;--colorTemaOscuro:#2e1f16">
-<header class="encabezadoSitio sticky-top">
-  <nav class="navbar navbar-expand-md container-xl">
-    <a class="marcaSitio navbar-brand" href="index.html"><img class="logoMarca" src="../images/logoSaberPlus.svg" alt="Logotipo de Saber Plus"><span class="nombreSitio">Saber<span class="plusMarca">Plus</span></span></a>
-    <button class="navbar-toggler botonMenu" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
-    <div class="collapse navbar-collapse" id="menuPrincipal">
-      <ul class="navbar-nav ms-auto align-items-md-center gap-md-1"><li class="nav-item"><a class="enlaceMenu paginaActual" href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li><li class="nav-item"><a class="enlaceMenu" href="cursos.html"><i class="bi bi-journal-code"></i> Cursos</a></li><li class="nav-item"><a class="enlaceMenu" href="certificaciones.html"><i class="bi bi-patch-check"></i> Certificaciones</a></li><li class="nav-item"><a class="enlaceMenu" href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li><li class="nav-item"><a class="enlaceMenu" href="../php/buscarCursos.php"><i class="bi bi-search"></i> Buscar</a></li><li class="nav-item"><a class="enlaceMenu" href="../php/carrito.php"><i class="bi bi-cart3"></i> Carrito</a></li><li class="nav-item"><a class="enlaceMenu" href="../php/misCursos.php"><i class="bi bi-person-circle"></i> Mi cuenta</a></li>
-      </ul>
-    </div>
-  </nav>
-</header>
-<section class="heroPagina"><div class="container-xl heroContenido">
-  <div class="d-flex align-items-center gap-3"><div><h1>Saber Plus</h1><p>Cursos de tecnología, organizados por área y nivel.</p></div></div><img class="imagenHero" src="../images/ilustracionAprendizaje.svg" alt="">
-</div></section>
-<main class="container-xl contenidoPrincipal">
-<div class="row g-3 mb-4"><div class="col-md-4"><article class="tarjetaPes tarjetaInfo h-100 p-4"><span class="chipIcono"><i class="bi bi-lightbulb"></i></span><h2 class="h5 mt-3">¿Qué es Saber Plus?</h2><p class="mb-0">Un sitio académico que reúne cursos de tecnología, clasificados por área y nivel.</p></article></div><div class="col-md-4"><article class="tarjetaPes tarjetaInfo h-100 p-4"><span class="chipIcono"><i class="bi bi-puzzle"></i></span><h2 class="h5 mt-3">¿Qué problema intenta solucionar?</h2><p class="mb-0">Quien empieza en tecnología suele no saber qué áreas existen ni qué se estudia en cada una. El sitio no es un roadmap rígido: solo presenta información para explorar.</p></article></div><div class="col-md-4"><article class="tarjetaPes tarjetaInfo h-100 p-4"><span class="chipIcono"><i class="bi bi-people"></i></span><h2 class="h5 mt-3">¿Para quién está pensado?</h2><p class="mb-0">Para personas que comienzan a estudiar tecnología y para estudiantes universitarios que quieren conocer distintas áreas de especialización.</p></article></div></div><section class="bandaOrganizacion mb-4"><div><h2 class="h5">¿Cómo está organizada la información?</h2><p class="mb-0">Primero por <strong>área tecnológica</strong>, con una página interna por cada área donde se detallan todos sus <strong>cursos</strong>. Cada entrada indica nivel (Principiante, Intermedio o Avanzado), proveedor, costo, idioma y temas. Los datos no confirmados se marcan como pendientes.</p></div><img class="logoUniversidad" src="../images/logoUtpFisc.jpg" alt="Logo UTP - FISC"></section><h2 class="h4 mb-3">Áreas tecnológicas</h2><div class="row g-3"><div class="col-md-4"><article class="tarjetaPes tarjetaArea h-100" style="--colorArea:#1f4e8c"><div class="p-3 d-flex align-items-center gap-3"><span class="chipIcono"><img src="../images/iconoCiberseguridad.svg" alt=""></span><h3 class="h6 mb-0"><a class="stretched-link" href="cursosCiberseguridad.html">Ciberseguridad</a></h3></div></article></div><div class="col-md-4"><article class="tarjetaPes tarjetaArea h-100" style="--colorArea:#6a3fa0"><div class="p-3 d-flex align-items-center gap-3"><span class="chipIcono"><img src="../images/iconoProgramacion.svg" alt=""></span><h3 class="h6 mb-0"><a class="stretched-link" href="cursosProgramacion.html">Programación</a></h3></div></article></div><div class="col-md-4"><article class="tarjetaPes tarjetaArea h-100" style="--colorArea:#0f7a8a"><div class="p-3 d-flex align-items-center gap-3"><span class="chipIcono"><img src="../images/iconoRedes.svg" alt=""></span><h3 class="h6 mb-0"><a class="stretched-link" href="cursosRedes.html">Redes</a></h3></div></article></div></div>
-</main>
-<footer class="pieDePagina"><div class="container-xl">
-  <div class="filaPie">
-    <div class="bloquePie"><span class="d-flex align-items-center gap-2"><img class="logoMarca" src="../images/logoSaberPlus.svg" alt=""><strong class="nombreSitio">Saber<span class="plusMarca">Plus</span></strong></span><small>Cursos de tecnología.</small><small><a class="enlacePie" href="../php/login.php"><i class="bi bi-person-lock"></i> Administrador</a></small></div>
-    <div class="bloquePie"><h4>Contacto</h4><ul class="listaPie"><li><i class="bi bi-telephone"></i> +507 6123-4567</li><li><i class="bi bi-envelope"></i> info@saberplus.com</li><li><i class="bi bi-geo-alt"></i> Ciudad de Panamá, Panamá</li></ul></div>
-    <div class="bloquePie bloqueIntegrantes"><h4>Integrantes</h4><ul class="listaPie listaIntegrantes"><li>Mendoza Luis, 20-23-7674</li><li>Jacinto Jesús, 20-58-9524</li><li>Ivaneth Hacock, 3-760-2486</li></ul></div>
-  </div>
-</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Inicio | Saber Plus</title>
+    <link href="../images/logoSaberPlus.svg" rel="icon" type="image/svg+xml"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <link href="../css/estilo.css" rel="stylesheet"/>
+  </head>
+  <body style="--colorTema:#1f4e8c;--colorTemaOscuro:#14335c">
+    <header class="encabezadoSitio sticky-top">
+      <nav class="navbar navbar-expand-md container-xl">
+        <a class="navbar-brand marcaSitio" href="index.html"><img alt="Logotipo de Saber Plus" class="logoMarca" src="../images/logoSaberPlus.svg"/><span class="nombreSitio">Saber<span class="plusMarca">Plus</span></span></a>
+        <button aria-label="Abrir menú" class="navbar-toggler botonMenu" data-bs-target="#menuPrincipal" data-bs-toggle="collapse" type="button"><i class="bi bi-list"></i></button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav menuPrincipal">
+            <li><a class="enlaceMenu paginaActual" href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+            <li><a class="enlaceMenu" href="cursos.php"><i class="bi bi-journal-code"></i> Cursos</a></li>
+            <li><a class="enlaceMenu" href="certificaciones.html"><i class="bi bi-patch-check"></i> Certificaciones</a></li>
+            <li><a class="enlaceMenu" href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
+            <li><a class="enlaceMenu" href="../php/buscarCursos.php"><i class="bi bi-search"></i> Buscar</a></li>
+            <li><a class="enlaceMenu" href="../php/carrito.php"><i class="bi bi-cart3"></i> Carrito <span class="badge text-bg-warning contadorCarrito">0</span></a></li>
+            <li><a class="enlaceMenu" href="../php/cuenta.php"><i class="bi bi-person-circle"></i> Mi cuenta</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <section class="presentacionConFoto">
+      <img alt="" class="fondoPresentacion" src="../images/stock/ciberseguridad.webp"/>
+      <div class="contenidoPresentacion">
+        <div class="textoPresentacion">
+          <span class="etiquetaPresentacion"><i class="bi bi-stars"></i> Formación tecnológica con sello Saber Plus</span>
+          <h1>Desarrolla tus habilidades en tecnología.</h1>
+          <p>En Saber Plus encontrarás cursos de ciberseguridad, programación y redes para desarrollar tus conocimientos desde los fundamentos, a tu propio ritmo.</p>
+          <div class="accionesPresentacion">
+            <a class="btnOficial" href="cursos.php"><i class="bi bi-journal-code"></i> Ver cursos</a>
+            <a class="botonClaro" href="certificaciones.html"><i class="bi bi-patch-check"></i> Ver certificaciones</a>
+          </div>
+          <div class="resumenPresentacion">
+            <div class="bloqueResumen">
+              <strong>6</strong><span>cursos disponibles</span>
+            </div>
+            <div class="bloqueResumen">
+              <strong>3</strong><span>áreas de formación</span>
+            </div>
+            <div class="bloqueResumen">
+              <strong>1</strong><span>plataforma de aprendizaje</span>
+            </div>
+          </div>
+        </div>
+        <div class="carousel slide carruselCorporativo" data-bs-ride="carousel" id="carruselInicio">
+          <div class="carousel-indicators">
+            <button aria-current="true" aria-label="Slide 1" class="active" data-bs-slide-to="0" data-bs-target="#carruselInicio" type="button"></button>
+            <button aria-label="Slide 2" data-bs-slide-to="1" data-bs-target="#carruselInicio" type="button"></button>
+            <button aria-label="Slide 3" data-bs-slide-to="2" data-bs-target="#carruselInicio" type="button"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img alt="Ciberseguridad" src="../images/stock/ciberseguridad.webp"/>
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Ciberseguridad aplicada</h5>
+                <p>Programas introductorios y prácticos para empezar a proteger datos, sistemas y usuarios.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img alt="Programación" src="../images/stock/codigo2.webp"/>
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Programación desde cero</h5>
+                <p>Cursos pensados para que el alumno comprenda lógica, Python y resolución de problemas.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img alt="Redes" src="../images/stock/redes2.webp"/>
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Redes y conectividad</h5>
+                <p>Contenido visual y técnico para dominar la base de la comunicación entre dispositivos.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" data-bs-slide="prev" data-bs-target="#carruselInicio" type="button"><span aria-hidden="true" class="carousel-control-prev-icon"></span><span class="visually-hidden">Anterior</span></button>
+          <button class="carousel-control-next" data-bs-slide="next" data-bs-target="#carruselInicio" type="button"><span aria-hidden="true" class="carousel-control-next-icon"></span><span class="visually-hidden">Siguiente</span></button>
+        </div>
+      </div>
+    </section>
+    <main class="contenidoPrincipal">
+      <section class="seccionBloque">
+        <div class="rejillaTres">
+          <article class="tarjetaEstadistica">
+            <strong>100%</strong><span>aprendizaje en línea, a tu propio ritmo.</span>
+          </article>
+          <article class="tarjetaEstadistica">
+            <strong>20%</strong><span>descuento automático en certificaciones relacionadas cuando el estudiante adquiere el curso base.</span>
+          </article>
+          <article class="tarjetaEstadistica">
+            <strong>1 solo sitio</strong><span>para explorar, comprar, estudiar y presentar certificados al terminar.</span>
+          </article>
+        </div>
+      </section>
+      <section class="seccionBloque">
+        <div class="tituloSeccion">
+          <div>
+            <h2>Tu aprendizaje empieza aquí</h2>
+            <p>Encuentra el curso adecuado para tus objetivos y avanza paso a paso.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="rejillaVisuales">
+              <article class="tarjetaVisual">
+                <span class="chipIcono"><i class="bi bi-grid"></i></span>
+                <h3 class="encabezadoTarjeta">Elige tu curso</h3>
+                <p>Explora nuestros cursos por área, consulta sus contenidos y elige el que mejor se adapte a tus intereses.</p>
+              </article>
+              <article class="tarjetaVisual">
+                <span class="chipIcono"><i class="bi bi-easel"></i></span>
+                <h3 class="encabezadoTarjeta">Estudia a tu ritmo</h3>
+                <p>Accede a tus lecciones desde tu cuenta y consulta el contenido cuando lo necesites.</p>
+              </article>
+              <article class="tarjetaVisual">
+                <span class="chipIcono"><i class="bi bi-book"></i></span>
+                <h3 class="encabezadoTarjeta">Aprendizaje estructurado</h3>
+                <p>Desarrolla tus conocimientos mediante lecciones organizadas por temas, desde los conceptos básicos.</p>
+              </article>
+              <article class="tarjetaVisual">
+                <span class="chipIcono"><i class="bi bi-award"></i></span>
+                <h3 class="encabezadoTarjeta">Ruta a certificaciones</h3>
+                <p>Complementa tu formación con guías de preparación, evaluaciones y certificados de Saber Plus.</p>
+              </article>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="bannerVisual">
+              <img alt="Infraestructura tecnológica" decoding="async" loading="lazy" src="../images/stock/servidor.webp"/>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="seccionBloque">
+        <div class="tituloSeccion">
+          <div>
+            <h2>Áreas destacadas</h2>
+            <p>Explora las tres líneas principales del catálogo.</p>
+          </div>
+        </div>
+        <div class="rejillaTresAmplia">
+          <article class="tarjetaArea">
+            <img alt="Ciberseguridad" class="imagenArea" decoding="async" loading="lazy" src="../images/stock/seguridad.webp"/>
+            <div class="contenidoArea">
+              <span class="etiquetaCategoria">Ciberseguridad</span>
+              <h3>Protege entornos digitales</h3>
+              <p>Desde fundamentos hasta una ruta pensada para roles de analista.</p>
+              <a class="botonClaro" href="cursosCiberseguridad.php">Explorar área</a>
+            </div>
+          </article>
+          <article class="tarjetaArea">
+            <img alt="Programación" class="imagenArea" decoding="async" loading="lazy" src="../images/stock/codigo.webp"/>
+            <div class="contenidoArea">
+              <span class="etiquetaCategoria">Programación</span>
+              <h3>Construye lógica y código</h3>
+              <p>Desarrolla una base sólida en lógica, algoritmos y programación.</p>
+              <a class="botonClaro" href="cursosProgramacion.php">Explorar área</a>
+            </div>
+          </article>
+          <article class="tarjetaArea">
+            <img alt="Redes" class="imagenArea" decoding="async" loading="lazy" src="../images/stock/redes3.webp"/>
+            <div class="contenidoArea">
+              <span class="etiquetaCategoria">Redes</span>
+              <h3>Conecta dispositivos y servicios</h3>
+              <p>Formación en conectividad, topologías, protocolos y soporte técnico.</p>
+              <a class="botonClaro" href="cursosRedes.php">Explorar área</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="seccionBloque">
+        <div class="bloquePromocional">
+          <div>
+            <span class="etiquetaClara" style="color:#1f4e8c;background:#eef5ff;border-color:#dbe8ff">Evalúa tus conocimientos</span>
+            <h2 class="h3 mt-2">Da el siguiente paso en tu formación.</h2>
+            <p class="textoSuave">Accede a nuestras guías de estudio y exámenes de práctica. Al aprobar la evaluación correspondiente, obtén tu certificado de Saber Plus.</p>
+            <a class="btnOficial" href="certificaciones.html">Ir a certificaciones</a>
+          </div>
+          <div class="bannerVisual">
+            <img alt="Analista revisando evidencia digital" decoding="async" loading="lazy" src="../images/stock/forense.webp"/>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="pieDePagina">
+      <div class="container-xl">
+        <div class="filaPie">
+          <div class="bloquePie">
+            <span class="marcaPie"><img alt="" class="logoMarca" src="../images/logoSaberPlus.svg"/><strong class="nombreMarcaPie">Saber<span class="plusMarca">Plus</span></strong></span><small>Cursos de tecnología.</small><small><a class="enlacePie" href="../php/admin.php?vista=ingresar"><i class="bi bi-person-lock"></i> Administrador</a></small>
+          </div>
+          <div class="bloquePie">
+            <h4>Contacto</h4>
+            <ul class="listaPie">
+              <li><i class="bi bi-telephone"></i> +507 6123-4567</li>
+              <li><i class="bi bi-envelope"></i> info@saberplus.com</li>
+              <li><i class="bi bi-geo-alt"></i> Ciudad de Panamá, Panamá</li>
+            </ul>
+          </div>
+          <div class="bloquePie">
+            <h4>Integrantes</h4>
+            <ul class="listaPie">
+              <li>Mendoza Luis, 20-23-7674</li>
+              <li>Jacinto Jesús, 20-58-9524</li>
+              <li>Ivaneth Hacock, 3-760-2486</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+const carrusel = document.getElementById('carruselInicio');
+if (carrusel) carrusel.addEventListener('slide.bs.carousel', evento => {
+  const imagen = evento.relatedTarget.querySelector('img');
+  document.querySelector('.fondoPresentacion').src = imagen.src;
+});
+</script>
+  <script src="../js/carrito.js"></script>
 </body>
 </html>
