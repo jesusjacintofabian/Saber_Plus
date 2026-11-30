@@ -126,8 +126,4 @@ Seguridad aplicada:
 
 Universidad Tecnológica de Panamá (UTP) – Facultad de Ingeniería de Sistemas Computacionales (FISC).
 
-
-**Versión simplificada:** `cuenta.php` agrupa cuenta, ingreso, registro y salida; `admin.php` agrupa panel, ingreso, alta de cursos y salida; `carrito.php` agrupa carrito y pago. Los procedimientos SQL originales se conservan. No reimportes el SQL si ya tienes datos: contiene DROP DATABASE.
-
-
 Actualización visual: se añadieron imágenes del archivo img.zip, un carrusel interactivo en inicio y una narrativa comercial donde los cursos se presentan como oferta propia de Saber Plus.
