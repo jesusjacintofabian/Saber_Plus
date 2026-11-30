@@ -1,158 +1,242 @@
-:root {
-  --fondoPagina: #f7f5f1;
-  --textoPrincipal: #222222;
-  --textoSecundario: #5a5a5a;
-  --bordeSuave: #e3dfd7;
-  --nivelPrincipiante: #2f6b3f;
-  --nivelIntermedio: #2b4f7a;
-  --nivelAvanzado: #7a2e2e;
-  --sombraSuave: 0 4px 16px rgba(30, 20, 10, 0.08);
-  --sombraFuerte: 0 10px 28px rgba(30, 20, 10, 0.16);
+/* Estilos generales */
+body {
+  background: #f4f7fb;
+  color: #1f2937;
+  font-family: system-ui, sans-serif;
 }
-body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; background: var(--fondoPagina); color: var(--textoPrincipal); line-height: 1.6; }
-.contenidoPrincipal { padding-top: 2rem; padding-bottom: 3rem; }
-.textoSuave { color: var(--textoSecundario); }
+a { text-decoration: none; }
+img { max-width: 100%; }
+.btn, .form-control, .form-select, .badge, .alert, .navbar-toggler { border-radius: 0; }
+.textoSuave, .nombreProveedor { color: #61708a; }
+.contenidoPrincipal { padding-top: 40px; padding-bottom: 60px; }
+.seccionBloque, .seccionArea { margin-bottom: 35px; }
 
-/* Encabezado horizontal */
-.encabezadoSitio { background: var(--colorTemaOscuro); box-shadow: 0 2px 10px rgba(0,0,0,.25); z-index: 1030; }
-.marcaSitio { display: flex; align-items: center; gap: .6rem; }
-.logoMarca { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
-.nombreSitio { color: #fff; font-weight: 800; font-size: 1.3rem; letter-spacing: .3px; }
-.plusMarca { color: #ffc247; margin-left: .15rem; }
-.botonMenu { color: #fff; border-color: rgba(255,255,255,.4); }
-.enlaceMenu { display: inline-block; color: rgba(255,255,255,.85); text-decoration: none; padding: .45rem .9rem; border-radius: 999px; transition: background .2s, color .2s; }
-.enlaceMenu:hover { background: rgba(255,255,255,.18); color: #fff; }
-.enlaceMenu.paginaActual { background: #fff; color: var(--colorTemaOscuro); font-weight: 700; }
+/* Menú */
+.encabezadoSitio { background: white; border-bottom: 1px solid #d9e3f0; }
+.navbar { min-height: 84px; }
+.marcaSitio { display: flex; align-items: center; gap: 14px; }
+.logoMarca { width: 42px; height: 42px; object-fit: contain; }
+.nombreSitio { font-size: 20px; font-weight: bold; color: #12243d; }
+.plusMarca { color: var(--colorTema, #1f4e8c); }
+.enlaceMenu {
+  display: block;
+  padding: 12px 14px;
+  color: #3a4b65;
+  font-weight: 600;
+}
+.enlaceMenu:hover, .paginaActual { background: #eaf0f8; color: #1f4e8c; }
 
-/* Hero */
-.heroPagina { background: linear-gradient(120deg, var(--colorTema), var(--colorTemaOscuro)); color: #fff; padding: 1.6rem 0; position: relative; overflow: hidden; }
-.heroPagina::after { content: ""; position: absolute; right: -60px; top: -80px; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.08); }
-.heroContenido { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; z-index: 1; }
-.heroPagina h1 { font-size: 1.9rem; font-weight: 700; margin: 0; }
-.heroPagina p { margin: .2rem 0 0; opacity: .92; max-width: 640px; }
-.imagenHero { height: 110px; width: auto; max-width: 30%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
-.iconoHero { width: 64px; height: 64px; border-radius: 16px; background: #fff; display: grid; place-items: center; flex-shrink: 0; }
-.iconoHero img { width: 36px; height: 36px; }
-.migas { opacity: .8; text-transform: uppercase; letter-spacing: .5px; font-size: .72rem; }
+/* Presentación y carrusel */
+.seccionPresentacion {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--colorTemaOscuro, #14335c), var(--colorTema, #1f4e8c));
+  color: white;
+}
+.presentacionConFoto { background: #101b29; }
+.fondoPresentacion {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  max-width: none;
+  top: -5%;
+  left: -5%;
+  object-fit: cover;
+  filter: blur(32px) brightness(0.4);
+}
+.contenidoPresentacion {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 65px 16px;
+}
+.presentacionSinImagen { grid-template-columns: 1fr; }
+.textoPresentacion h1 { font-size: 3rem; font-weight: bold; line-height: 1.1; }
+.textoPresentacion p { color: #e7edf5; font-size: 17px; }
+.etiquetaPresentacion { display: inline-block; padding: 8px 12px; background: #ffffff22; margin-bottom: 16px; }
+.resumenPresentacion { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bloqueResumen { padding: 16px; background: #ffffff20; }
+.bloqueResumen strong { display: block; font-size: 24px; }
+.bloqueResumen span { font-size: 14px; }
+.carruselCorporativo img, .imagenPresentacion { width: 100%; height: 420px; object-fit: cover; }
+.carruselCorporativo .carousel-caption { background: #081223bb; padding: 16px; text-align: left; }
 
-/* Tarjetas */
-.tarjetaPes { background: #fff; border: 1px solid var(--bordeSuave); border-top: 4px solid var(--colorArea, var(--colorTema)); border-radius: 14px; box-shadow: var(--sombraSuave); transition: transform .2s, box-shadow .2s; position: relative; }
-.tarjetaPes:hover { transform: translateY(-4px); box-shadow: var(--sombraFuerte); }
-.cursoDetalle:hover { transform: none; }
-.tarjetaPendiente { border-style: dashed; color: var(--textoSecundario); background: transparent; box-shadow: none; }
-.tarjetaPendiente:hover { transform: none; box-shadow: none; }
-.tarjetaInfo .chipIcono { font-size: 1.4rem; }
-.tarjetaArea a { color: var(--textoPrincipal); text-decoration: none; font-weight: 600; }
-.chipIcono { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--colorArea, var(--colorTema)) 14%, white); color: var(--colorTema); flex-shrink: 0; }
-.chipIcono img { width: 26px; height: 26px; }
+/* Tarjetas e imágenes */
+.tarjetaPes { background: white; border: 1px solid #d9e3f0; }
+.tarjetaInfo, .tarjetaResumen, .tarjetaVisual, .tarjetaEstadistica { padding: 24px; }
+.tarjetaEstadistica strong { display: block; font-size: 32px; color: #1f4e8c; }
+.tarjetaImagen, .imagenCursoPrincipal, .bannerVisual img, .miniBanner img, .barraVisualArea img {
+  width: 100%;
+  object-fit: cover;
+}
+.tarjetaImagen { height: 210px; }
+.imagenCursoPrincipal { height: 250px; }
+.bannerVisual img { height: 320px; }
+.miniBanner img { height: 170px; }
+.tarjetaArea, .barraVisualArea { position: relative; overflow: hidden; color: white; }
+.tarjetaArea { min-height: 320px; }
+.tarjetaArea .imagenArea { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.contenidoArea, .contenidoBarra {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 24px;
+  background: linear-gradient(transparent, #081018ed);
+}
+.barraVisualArea { margin-bottom: 16px; }
+.barraVisualArea img { height: 240px; }
+.chipIcono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  background: #eaf0f8;
+  color: #1f4e8c;
+  flex-shrink: 0;
+}
+.chipIcono img { width: 28px; height: 28px; }
+.chipIcono i { font-size: 22px; }
+.tituloSeccion, .cabeceraArea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.tituloSeccion p { color: #61708a; margin: 0; }
+.indiceAreas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.indiceAreas a { background: white; border: 1px solid #d9e3f0; padding: 12px 18px; color: #1f4e8c; }
+.rejillaVisuales, .bloquePromocional { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bloquePromocional { background: white; border: 1px solid #d9e3f0; padding: 24px; align-items: center; }
 
-/* Niveles */
-.grupoNiveles { display: flex; flex-wrap: wrap; gap: .3rem; }
-.etiquetaNivel { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #fff; padding: .25rem .7rem; border-radius: 999px; }
-.nivelPrincipiante { background: var(--nivelPrincipiante); }
-.nivelIntermedio { background: var(--nivelIntermedio); }
-.nivelAvanzado { background: var(--nivelAvanzado); }
-.nivelOtro { background: var(--textoSecundario); }
-.nombreProveedor { color: var(--textoSecundario); font-size: .9rem; margin-bottom: .6rem; }
-.textoTemas { font-size: .92rem; margin-bottom: .5rem; }
-.logoProveedor { height: 32px; width: auto; max-width: 90px; }
-.textoProveedor { font-weight: 700; color: var(--textoSecundario); font-size: .85rem; }
+/* Cursos, precios y botones */
+.etiquetaNivel, .etiquetaOferta, .etiquetaCategoria { display: inline-block; padding: 5px 10px; font-size: 13px; font-weight: bold; }
+.etiquetaNivel, .nivelPrincipiante { background: #e5f3f4; color: #0b6673; }
+.nivelIntermedio, .etiquetaOferta { background: #ffe8a3; color: #825400; }
+.nivelAvanzado { background: #f4e5ee; color: #6c1e46; }
+.nivelOtro { color: white; }
+.etiquetaCategoria { color: white; }
+.logoProveedor { max-width: 88px; max-height: 34px; }
+.pieTarjeta { border-top: 1px solid #d9e3f0; padding: 20px; }
+.bloquePrecio { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 15px; }
+.precioActual { font-size: 24px; font-weight: bold; color: #132740; }
+.precioGratis { color: #0f7a8a; }
+.precioAnterior { color: #61708a; text-decoration: line-through; }
+.btnOficial, .btnCarrito { background: #1f4e8c; color: white; }
+.btnCarrito { background: #0f7a8a; }
+.btnOficial:hover, .btnCarrito:hover { background: #14335c; color: white; }
+.btnIrCurso, .btnVerTodos, .botonClaro { background: white; color: #1f4e8c; border: 1px solid #d9e3f0; }
+.btnIrCurso:hover, .btnVerTodos:hover, .botonClaro:hover { background: #eaf0f8; color: #14335c; }
+.btn { font-weight: 600; padding: 10px 16px; }
 
-/* Índice y áreas */
-.indiceAreas { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-.indiceAreas a { border: 2px solid var(--colorArea); background: #fff; color: var(--colorArea); text-decoration: none; font-size: .85rem; font-weight: 600; padding: .25rem .9rem; border-radius: 999px; transition: .2s; }
-.indiceAreas a:hover { background: var(--colorArea); color: #fff; }
-.seccionArea { margin-bottom: 2.5rem; scroll-margin-top: 80px; }
-.cabeceraArea { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; border-left: 5px solid var(--colorArea); padding-left: .9rem; margin-bottom: 1rem; }
-.btnVerTodos { background: var(--colorArea); color: #fff; border-radius: 999px; font-weight: 600; }
-.btnVerTodos:hover { color: #fff; filter: brightness(.88); }
-
-/* Precios y botones */
-.pieTarjeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 1.5rem 1.2rem; border-top: 1px solid var(--bordeSuave); }
-.botonesTarjeta { display: flex; flex-wrap: wrap; gap: .5rem; }
-.bloquePrecio { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
-.precioActual { font-size: 1.6rem; font-weight: 800; color: var(--colorTemaOscuro); }
-.precioGratis { color: var(--nivelPrincipiante); }
-.precioAnterior { text-decoration: line-through; color: var(--textoSecundario); }
-.etiquetaOferta { background: #d6293e; color: #fff; font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 6px; }
-.btnCarrito { background: var(--colorTema); color: #fff; font-weight: 600; border-radius: 10px; }
-.btnCarrito:hover { background: var(--colorTemaOscuro); color: #fff; }
-.btnIrCurso { background: #fff; color: var(--colorTema); border: 2px solid var(--colorTema); font-weight: 600; border-radius: 10px; }
-.btnIrCurso:hover { background: var(--colorTema); color: #fff; }
-
-/* Página interna de curso */
-.enlaceVolver { display: inline-block; margin-bottom: 1.2rem; color: var(--colorTema); text-decoration: none; font-weight: 600; }
-.cursoDetalle { scroll-margin-top: 80px; overflow: hidden; }
-.tituloAprenderas { text-transform: uppercase; letter-spacing: .5px; color: var(--colorTema); margin-top: 1.2rem; }
-.listaAprenderas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .4rem .9rem; }
-.listaAprenderas i { color: var(--nivelPrincipiante); }
-.panelCompra { background: color-mix(in srgb, var(--colorTema) 7%, white); padding: 1.5rem; display: flex; flex-direction: column; gap: .7rem; justify-content: center; border-left: 1px solid var(--bordeSuave); }
-.bloquePrecioGrande .precioActual { font-size: 2.2rem; }
-.avisoOferta { background: #fff1d6; color: #8a5a00; border-radius: 8px; padding: .4rem .7rem; font-weight: 600; font-size: .9rem; }
-.avisoGratis { background: #dff3e4; color: var(--nivelPrincipiante); }
-.datoExtra { color: var(--textoSecundario); font-size: .9rem; }
-
-/* Certificaciones */
-.avisoDescuentoGlobal { display: flex; align-items: center; gap: .9rem; background: #fff1d6; color: #7a4f00; border: 1px solid #f3d38b; border-radius: 14px; padding: .9rem 1.2rem; margin-bottom: 1.2rem; }
-.avisoDescuentoGlobal i { font-size: 1.5rem; }
-.cursoRelacionado { font-size: .88rem; color: var(--textoSecundario); margin: .6rem 0 0; }
-.estadoDescuento { font-size: .82rem; color: var(--textoSecundario); }
-.estadoDescuento.conDescuento { color: var(--nivelPrincipiante); font-weight: 700; }
-.tarjetaCertificacion .listaAprenderas { grid-template-columns: 1fr; margin-bottom: 0; }
-
-/* Inicio y formulario */
-.bandaOrganizacion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; background: #fff; border: 1px solid var(--bordeSuave); border-radius: 14px; padding: 1.5rem; box-shadow: var(--sombraSuave); }
-.logoUniversidad { height: 90px; width: auto; max-width: 100%; mix-blend-mode: multiply; }
-.formularioSugerencias { width: 100%; max-width: 720px; background: #fff; border: 1px solid var(--bordeSuave); border-top: 4px solid var(--colorTema); border-radius: 14px; box-shadow: var(--sombraSuave); padding: 1.8rem; }
-.form-control:focus, .form-select:focus { border-color: var(--colorTema); box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--colorTema) 25%, transparent); }
-input[type="radio"] { accent-color: var(--colorTema); }
-.btnOficial { background: var(--colorTema); color: #fff; border-radius: 10px; }
-.btnOficial:hover { background: var(--colorTemaOscuro); color: #fff; }
-
-/* Footer horizontal */
-.pieDePagina { background: var(--colorTemaOscuro); color: rgba(255,255,255,.85); padding: 1.6rem 0; font-size: .9rem; border-top: 4px solid var(--colorTema); }
-.filaPie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.5rem 2.5rem; }
-.bloquePie { display: flex; flex-direction: column; gap: .3rem; }
-.bloquePie h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; color: #fff; margin: 0 0 .3rem; }
-.listaPie { list-style: none; margin: 0; padding: 0; }
-.listaIntegrantes { display: grid; grid-template-columns: repeat(3, auto); gap: .15rem 2rem; }
-@media (max-width: 767px) { .listaIntegrantes { grid-template-columns: 1fr; } .imagenHero { display: none; } .panelCompra { border-left: 0; border-top: 1px solid var(--bordeSuave); } }
-
-/* Proyecto 2: carrito, búsqueda y panel de administración */
-.formCarrito { display: contents; }
-.enlacePie { color: rgba(255,255,255,.85); text-decoration: none; }
-.enlacePie:hover { color: #ffc247; }
-.formularioLogin { max-width: 420px; }
-.tablaDatos th { color: var(--colorTemaOscuro); font-size: .85rem; text-transform: uppercase; letter-spacing: .4px; }
-.tablaDatos .precioAnterior { font-size: .9rem; margin-right: .3rem; }
-.tarjetaResumen { display: flex; flex-direction: column; }
-.tarjetaResumen small { color: var(--textoSecundario); text-transform: uppercase; letter-spacing: .5px; font-size: .75rem; }
-.tarjetaResumen strong { font-size: 1.6rem; color: var(--colorTemaOscuro); }
-
-/* Cursos y certificaciones internos (lecciones, bloqueo, examen) */
-.temario { position: sticky; top: 90px; }
-.listaTemario { padding-left: 1.2rem; margin-bottom: 0; }
-.listaTemario li { margin-bottom: .45rem; }
-.listaTemario a { color: var(--colorTema); text-decoration: none; font-weight: 600; }
-.leccion { scroll-margin-top: 90px; }
-.leccion ul { padding-left: 1.2rem; }
+/* Formularios y contenido de estudio */
+.formularioSugerencias, .panelFormulario { width: 100%; max-width: 1000px; }
+.form-control, .form-select { padding: 12px; }
 .bloqueado { text-align: center; }
-.bloqueado > .bi-lock-fill { color: var(--colorTema); }
-.listaIncluye { list-style: none; padding: 0; }
-.listaIncluye li { padding: .3rem 0; }
-.listaIncluye i { color: var(--colorTema); margin-right: .4rem; }
-.opcionPago { border: 1px solid var(--bordeSuave); border-radius: 10px; padding: .7rem 1rem .7rem 2.4rem; margin-bottom: .5rem; }
-.opcionCorrecta { background: #dff3e4; border-radius: 8px; }
-.opcionIncorrecta { background: #fbe0e3; border-radius: 8px; }
+.temario a, .enlaceVolver { color: #1f4e8c; }
+.enlaceVolver { display: inline-block; margin-bottom: 20px; }
+.leccion p, .leccion li { line-height: 1.7; }
+.listaIncluye { list-style: none; padding-left: 0; }
+.listaIncluye li, .listaTemario li, .listaPuntos li { margin-bottom: 8px; }
+.estadoDescuento { background: #fff5d5; padding: 12px; }
+.estadoDescuento.conDescuento { background: #e5f3f4; }
 
-/* Certificado imprimible */
-.paginaCertificado { background: #ece8e1; padding: 2rem 1rem; }
-.botonesCertificado { display: flex; justify-content: center; gap: .5rem; margin-bottom: 1.5rem; }
-.certificado { max-width: 860px; margin: 0 auto; background: #fff; text-align: center; padding: 3rem 3.5rem; border: 10px double var(--colorTema); border-radius: 6px; box-shadow: var(--sombraFuerte); }
-.nombreCertificado { font-family: Georgia, "Times New Roman", serif; font-size: 2.6rem; border-bottom: 2px solid var(--bordeSuave); display: inline-block; padding: 0 2rem .3rem; margin-bottom: 1rem; }
-.pieCertificado { border-top: 1px solid var(--bordeSuave); padding-top: .8rem; }
-@media print {
-  .botonesCertificado { display: none; }
-  .paginaCertificado { background: #fff; padding: 0; }
-  .certificado { box-shadow: none; }
+/* Carrito */
+.celdaPrecio { min-width: 175px; }
+.preciosCarrito { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.preciosCarrito span, .nombreResumen + strong { white-space: nowrap; }
+.descuentoCarrito { display: block; background: #e5f2ea; color: #205b39; padding: 5px; margin-top: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.nombreResumen { min-width: 0; overflow-wrap: anywhere; }
+.nombreResumen + strong { flex-shrink: 0; }
+.tablaDatos td:first-child { min-width: 150px; }
+
+/* Pie de página */
+.pieDePagina { background: #0e1d34; color: #dce5f2; padding: 45px 0; }
+.filaPie { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.bloquePie h4 { font-size: 17px; color: white; }
+.bloquePie small { display: block; margin-top: 8px; }
+.enlacePie { color: #dce5f2; }
+.listaPie { list-style: none; padding-left: 0; }
+.listaPie li { margin-bottom: 8px; }
+
+/* Pantallas pequeñas */
+@media (max-width: 991px) {
+  .contenidoPresentacion, .bloquePromocional, .filaPie { grid-template-columns: 1fr; }
 }
+@media (max-width: 767px) {
+  .textoPresentacion h1 { font-size: 2rem; }
+  .contenidoPresentacion { padding: 40px 16px; }
+  .resumenPresentacion, .rejillaVisuales { grid-template-columns: 1fr; }
+  .cabeceraArea, .tituloSeccion { flex-direction: column; align-items: start; }
+  .carruselCorporativo img, .imagenPresentacion { height: 280px; }
+  .bannerVisual img, .imagenCursoPrincipal { height: 220px; }
+}
+
+.acciones { display:flex; flex-wrap:wrap; gap:8px; }
+.accionesPresentacion { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px; }
+.grupoHorizontal { display:flex; align-items:center; gap:16px; }
+.marcaPie { display:flex; align-items:center; gap:8px; }
+.centrarContenido { display:flex; justify-content:center; }
+.contenidoTarjeta { padding:24px 24px 8px; }
+.encabezadoTarjeta { font-size:20px; margin-top:16px; }
+.encabezadoCurso { font-size:24px; margin-top:16px; }
+.panel { background:white; border:1px solid #d9e3f0; padding:24px; }
+.panelSeparado { background:white; border:1px solid #d9e3f0; padding:24px; margin-bottom:16px; }
+.panelBloqueado { background:white; border:1px solid #d9e3f0; padding:24px; text-align:center; }
+.panelLeccion { background:white; border:1px solid #d9e3f0; padding:24px; margin-bottom:16px; line-height:1.7; }
+.panelResumen { background:white; border:1px solid #d9e3f0; padding:16px; }
+
+/* Distribución compartida */
+.contenidoPrincipal, .contenidoPresentacion, .presentacionSinImagen {
+  width: 100%; max-width: 1320px; margin: 0 auto;
+  padding-left: 12px; padding-right: 12px;
+}
+.presentacionSinImagen { position:relative; display:grid; align-items:center; gap:30px; padding:65px 16px; }
+.presentacionConFoto { position:relative; overflow:hidden; color:white; background:#101b29; }
+.tarjetaCurso, .tarjetaCert, .tarjetaVisual, .tarjetaEstadistica, .tarjetaArea,
+.tarjetaResumen, .tarjetaResumenCompleta, .tarjetaCursoBusqueda {
+  background:white; border:1px solid #d9e3f0;
+}
+.tarjetaCurso, .tarjetaCert, .tarjetaResumenCompleta, .tarjetaCursoBusqueda { height:100%; }
+.tarjetaCursoBusqueda { display:flex; flex-direction:column; }
+.contenidoBusqueda { padding:24px 24px 8px; flex-grow:1; }
+.tarjetaResumenCompleta { padding:24px; }
+.nivelPrincipiante { display:inline-block; padding:5px 10px; font-size:13px; font-weight:bold; }
+.nombreMarcaPie { font-size:20px; font-weight:bold; color:white; }
+.etiquetaClara { display:inline-block; padding:8px 12px; margin-bottom:16px; background:#eef5ff; color:#1f4e8c; }
+.menuPrincipal { margin-left:auto; }
+.opcionesFormulario { display:flex; flex-wrap:wrap; gap:16px; padding-top:8px; }
+@media (min-width:768px) { .menuPrincipal { align-items:center; gap:4px; } }
+@media (min-width:1200px) and (max-width:1399px) { .contenidoPrincipal, .contenidoPresentacion, .presentacionSinImagen { max-width:1140px; } }
+@media (max-width:767px) { .presentacionSinImagen { padding:40px 16px; } }
+
+
+.rejillaTres, .rejillaTresAmplia, .rejillaDos, .rejillaDosAmplia {
+  display:grid; gap:24px;
+}
+.rejillaTres, .rejillaDos { gap:16px; }
+@media (min-width:768px) {
+  .rejillaTres { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .rejillaDos { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (min-width:992px) {
+  .rejillaTresAmplia { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .rejillaDosAmplia { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+
+
+/* Botones del sitio */
+.btnOficial, .btnCarrito, .btnIrCurso, .btnVerTodos, .botonClaro {
+  display: inline-block; padding: 10px 16px; font-weight: 600;
+  text-align: center; text-decoration: none; cursor: pointer;
+  border-radius: 0; line-height: 1.5;
+}
+.btnOficial, .btnCarrito { border: 1px solid transparent; }
+.btnOficial:focus-visible, .btnCarrito:focus-visible, .btnIrCurso:focus-visible,
+.btnVerTodos:focus-visible, .botonClaro:focus-visible { outline: 2px solid #1f4e8c; outline-offset: 3px; }
+.acciones form { margin: 0; }

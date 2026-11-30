@@ -1,82 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contacto / Sugerencias | Saber Plus</title>
-  <link rel="icon" type="image/svg+xml" href="../images/logoSaberPlus.svg">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../css/estilo.css">
-</head>
-<body style="--colorTema:#7a2e5a;--colorTemaOscuro:#4d1c38">
-<header class="encabezadoSitio sticky-top">
-  <nav class="navbar navbar-expand-md container-xl">
-    <a class="marcaSitio navbar-brand" href="index.html"><img class="logoMarca" src="../images/logoSaberPlus.svg" alt="Logotipo de Saber Plus"><span class="nombreSitio">Saber<span class="plusMarca">Plus</span></span></a>
-    <button class="navbar-toggler botonMenu" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
-    <div class="collapse navbar-collapse" id="menuPrincipal">
-      <ul class="navbar-nav ms-auto align-items-md-center gap-md-1"><li class="nav-item"><a class="enlaceMenu" href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li><li class="nav-item"><a class="enlaceMenu" href="cursos.html"><i class="bi bi-journal-code"></i> Cursos</a></li><li class="nav-item"><a class="enlaceMenu" href="certificaciones.html"><i class="bi bi-patch-check"></i> Certificaciones</a></li><li class="nav-item"><a class="enlaceMenu paginaActual" href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li><li class="nav-item"><a class="enlaceMenu" href="../php/buscarCursos.php"><i class="bi bi-search"></i> Buscar</a></li><li class="nav-item"><a class="enlaceMenu" href="../php/carrito.php"><i class="bi bi-cart3"></i> Carrito</a></li><li class="nav-item"><a class="enlaceMenu" href="../php/misCursos.php"><i class="bi bi-person-circle"></i> Mi cuenta</a></li>
-      </ul>
-    </div>
-  </nav>
-</header>
-<section class="heroPagina"><div class="container-xl heroContenido">
-  <div class="d-flex align-items-center gap-3"><div><h1>Contacto / Sugerencias</h1><p>¿Conoces un curso que debería aparecer aquí? Envía tu sugerencia.</p></div></div><img class="imagenHero" src="../images/ilustracionContacto.svg" alt="">
-</div></section>
-<main class="container-xl contenidoPrincipal">
-<div class="d-flex justify-content-center"><form action="../php/guardarContacto.php" method="post" class="formularioSugerencias">
-          <div class="mb-3">
-            <label for="nombreUsuario" class="form-label">Nombre</label>
-            <input type="text" class="form-control" id="nombreUsuario" name="nombreUsuario" maxlength="100" required>
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Contacto | Saber Plus</title>
+    <link href="../images/logoSaberPlus.svg" rel="icon" type="image/svg+xml"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <link href="../css/estilo.css" rel="stylesheet"/>
+  </head>
+  <body style="--colorTema:#7a2e5a;--colorTemaOscuro:#4d1c38">
+    <header class="encabezadoSitio sticky-top">
+      <nav class="navbar navbar-expand-md container-xl">
+        <a class="navbar-brand marcaSitio" href="index.html"><img alt="Logotipo de Saber Plus" class="logoMarca" src="../images/logoSaberPlus.svg"/><span class="nombreSitio">Saber<span class="plusMarca">Plus</span></span></a>
+        <button aria-label="Abrir menú" class="navbar-toggler botonMenu" data-bs-target="#menuPrincipal" data-bs-toggle="collapse" type="button"><i class="bi bi-list"></i></button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav menuPrincipal">
+            <li><a class="enlaceMenu" href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+            <li><a class="enlaceMenu" href="cursos.php"><i class="bi bi-journal-code"></i> Cursos</a></li>
+            <li><a class="enlaceMenu" href="certificaciones.html"><i class="bi bi-patch-check"></i> Certificaciones</a></li>
+            <li><a class="enlaceMenu paginaActual" href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
+            <li><a class="enlaceMenu" href="../php/buscarCursos.php"><i class="bi bi-search"></i> Buscar</a></li>
+            <li><a class="enlaceMenu" href="../php/carrito.php"><i class="bi bi-cart3"></i> Carrito <span class="badge text-bg-warning contadorCarrito">0</span></a></li>
+            <li><a class="enlaceMenu" href="../php/cuenta.php"><i class="bi bi-person-circle"></i> Mi cuenta</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <section class="presentacionConFoto">
+      <img alt="" class="fondoPresentacion" src="../images/stock/motherboard.webp"/>
+      <div class="contenidoPresentacion">
+        <div class="textoPresentacion">
+          <span class="etiquetaPresentacion"><i class="bi bi-chat-dots"></i> Estamos para escucharte</span>
+          <h1>Envíanos sugerencias de cursos o certificaciones.</h1>
+          <p>Cuéntanos qué cursos te gustaría estudiar o qué mejoras podemos incorporar a nuestra plataforma.</p>
+        </div>
+        <div class="panelImagen">
+          <img alt="Formulario de contacto" class="imagenPresentacion" src="../images/stock/motherboard.webp"/>
+        </div>
+      </div>
+    </section>
+    <main class="contenidoPrincipal">
+      <section class="seccionBloque">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="tarjetaResumenCompleta">
+              <h2 class="h4">¿Qué puedes enviarnos?</h2>
+              <p>Ideas para nuevos cursos, certificaciones, mejoras de contenido o recomendaciones sobre qué debería aprender el estudiante después.</p>
+              <ul class="listaIncluye">
+                <li><i class="bi bi-check2-circle"></i><span>Sugerencias por área tecnológica.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span>Propuestas de cursos o certificaciones.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span>Comentarios adicionales para enriquecer el catálogo.</span></li>
+              </ul>
+              <div class="miniBanner mt-3">
+                <img alt="Tecnología" decoding="async" loading="lazy" src="../images/stock/placa2.webp"/>
+              </div>
+            </div>
           </div>
-          <div class="mb-3">
-            <label for="correoUsuario" class="form-label">Correo electrónico</label>
-            <input type="email" class="form-control" id="correoUsuario" name="correoUsuario" maxlength="120" required>
+          <div class="col-lg-7">
+            <form action="../php/guardarContacto.php" class="tarjetaPes p-4 p-lg-5 formularioSugerencias" method="post">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="nombreUsuario">Nombre</label> <input class="form-control" id="nombreUsuario" maxlength="100" name="nombreUsuario" required="" type="text"/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="correoUsuario">Correo electrónico</label> <input class="form-control" id="correoUsuario" maxlength="120" name="correoUsuario" required="" type="email"/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="areaTecnologica">Área tecnológica</label> <select class="form-select" id="areaTecnologica" name="areaTecnologica" required=""> <option value="">Selecciona un área</option> <option value="1">Ciberseguridad</option> <option value="2">Programación</option> <option value="3">Redes</option> </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label d-block">Tipo</label>
+                  <div class="opcionesFormulario">
+                    <div class="form-check">
+                      <input class="form-check-input" id="tipoCurso" name="tipoSugerencia" required="" type="radio" value="curso"/><label class="form-check-label" for="tipoCurso">Curso</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" id="tipoCertificacion" name="tipoSugerencia" type="radio" value="certificacion"/><label class="form-check-label" for="tipoCertificacion">Certificación</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="nombreSugerencia">Nombre del curso o certificación</label> <input class="form-control" id="nombreSugerencia" maxlength="150" name="nombreSugerencia" required="" type="text"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="motivoSugerencia">Motivo de la sugerencia</label> <input class="form-control" id="motivoSugerencia" maxlength="255" name="motivoSugerencia" required="" type="text"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="comentarios">Comentarios</label> <textarea class="form-control" id="comentarios" maxlength="2000" name="comentarios" rows="5"></textarea>
+                </div>
+                <div class="col-12">
+                  <button class="btn btnOficial btn-lg" type="submit">Enviar sugerencia</button>
+                </div>
+              </div>
+            </form>
           </div>
-          <div class="mb-3">
-            <label for="areaTecnologica" class="form-label">Área tecnológica</label>
-            <select class="form-select" id="areaTecnologica" name="areaTecnologica" required>
-              <option value="">Selecciona un área</option>
-              <option value="1">Ciberseguridad</option>
-              <option value="2">Programación</option>
-              <option value="3">Redes</option>
-              
-              
-              
-              
-              
-              
-            </select>
+        </div>
+      </section>
+    </main>
+    <footer class="pieDePagina">
+      <div class="container-xl">
+        <div class="filaPie">
+          <div class="bloquePie">
+            <span class="marcaPie"><img alt="" class="logoMarca" src="../images/logoSaberPlus.svg"/><strong class="nombreMarcaPie">Saber<span class="plusMarca">Plus</span></strong></span><small>Cursos de tecnología.</small><small><a class="enlacePie" href="../php/admin.php?vista=ingresar"><i class="bi bi-person-lock"></i> Administrador</a></small>
           </div>
-          <fieldset class="mb-3">
-            <legend class="form-label fs-6">Tipo</legend>
-            <input type="radio" id="tipoCurso" name="tipoSugerencia" value="curso" required>
-            <label for="tipoCurso" class="me-3">Curso</label>
-            <input type="radio" id="tipoCertificacion" name="tipoSugerencia" value="certificacion">
-            <label for="tipoCertificacion">Certificación</label>
-          </fieldset>
-          <div class="mb-3">
-            <label for="nombreSugerencia" class="form-label">Nombre del curso o certificación</label>
-            <input type="text" class="form-control" id="nombreSugerencia" name="nombreSugerencia" maxlength="150" required>
+          <div class="bloquePie">
+            <h4>Contacto</h4>
+            <ul class="listaPie">
+              <li><i class="bi bi-telephone"></i> +507 6123-4567</li>
+              <li><i class="bi bi-envelope"></i> info@saberplus.com</li>
+              <li><i class="bi bi-geo-alt"></i> Ciudad de Panamá, Panamá</li>
+            </ul>
           </div>
-          <div class="mb-3">
-            <label for="motivoSugerencia" class="form-label">Motivo de la sugerencia</label>
-            <input type="text" class="form-control" id="motivoSugerencia" name="motivoSugerencia" maxlength="255" required>
+          <div class="bloquePie">
+            <h4>Integrantes</h4>
+            <ul class="listaPie">
+              <li>Mendoza Luis, 20-23-7674</li>
+              <li>Jacinto Jesús, 20-58-9524</li>
+              <li>Ivaneth Hacock, 3-760-2486</li>
+            </ul>
           </div>
-          <div class="mb-3">
-            <label for="comentarios" class="form-label">Comentarios</label>
-            <textarea class="form-control" id="comentarios" name="comentarios" rows="4" maxlength="2000"></textarea>
-          </div>
-          <button type="submit" class="btn btnOficial btn-lg">Enviar sugerencia</button>
-        </form></div>
-</main>
-<footer class="pieDePagina"><div class="container-xl">
-  <div class="filaPie">
-    <div class="bloquePie"><span class="d-flex align-items-center gap-2"><img class="logoMarca" src="../images/logoSaberPlus.svg" alt=""><strong class="nombreSitio">Saber<span class="plusMarca">Plus</span></strong></span><small>Cursos de tecnología.</small><small><a class="enlacePie" href="../php/login.php"><i class="bi bi-person-lock"></i> Administrador</a></small></div>
-    <div class="bloquePie"><h4>Contacto</h4><ul class="listaPie"><li><i class="bi bi-telephone"></i> +507 6123-4567</li><li><i class="bi bi-envelope"></i> info@saberplus.com</li><li><i class="bi bi-geo-alt"></i> Ciudad de Panamá, Panamá</li></ul></div>
-    <div class="bloquePie bloqueIntegrantes"><h4>Integrantes</h4><ul class="listaPie listaIntegrantes"><li>Mendoza Luis, 20-23-7674</li><li>Jacinto Jesús, 20-58-9524</li><li>Ivaneth Hacock, 3-760-2486</li></ul></div>
-  </div>
-</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/carrito.js"></script>
 </body>
 </html>
